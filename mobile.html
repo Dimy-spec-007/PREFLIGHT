@@ -3,15 +3,15 @@
 <title>Preflight · Mobile preview</title>
 <style>
 html,body{margin:0;height:100%;background:#0b0f1a;display:flex;align-items:center;justify-content:center;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif}
-.dev{position:relative;width:390px;height:min(844px,calc(100vh - 40px));background:#000;border-radius:58px;padding:0;box-shadow:0 0 0 12px #0a0a0c,0 0 0 13px #3a3f52,0 0 0 15px #14161d,0 30px 80px rgba(0,0,0,.65);overflow:hidden;display:flex;flex-direction:column}
-.sb{flex:0 0 54px;position:relative;background:#000;color:#fff;font-size:16px;font-weight:600;display:flex;align-items:flex-end;justify-content:space-between;padding:0 30px 8px 40px;box-sizing:border-box}
+.dev{position:relative;width:390px;height:min(844px,calc(100vh - 40px));background:#050b1c;border-radius:58px;transition:background .3s;padding:0;box-shadow:0 0 0 12px #0a0a0c,0 0 0 13px #3a3f52,0 0 0 15px #14161d,0 30px 80px rgba(0,0,0,.65);overflow:hidden;display:flex;flex-direction:column}
+.sb{position:absolute;left:0;right:0;top:0;height:54px;z-index:4;pointer-events:none;color:#fff;font-size:16px;font-weight:600;display:flex;align-items:flex-end;justify-content:space-between;padding:0 30px 8px 40px;box-sizing:border-box}
 .isl{position:absolute;left:50%;top:11px;width:122px;height:35px;margin-left:-61px;background:#000;border-radius:20px;box-shadow:0 0 0 1px #15151a;z-index:3}
 .isl:before{content:"";position:absolute;right:14px;top:11px;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#1b2540,#07090f 70%)}
 .sg{display:flex;gap:6px;align-items:center}
 .sg i{display:block}
 .bars{display:flex;gap:2px;align-items:flex-end;height:11px}.bars b{width:3px;background:#fff;border-radius:1px}
 .bat{width:25px;height:12px;border:1px solid rgba(255,255,255,.55);border-radius:4px;padding:1px;box-sizing:border-box;position:relative}.bat:before{content:"";display:block;width:80%;height:100%;background:#fff;border-radius:2px}.bat:after{content:"";position:absolute;right:-3px;top:3px;width:2px;height:4px;background:rgba(255,255,255,.55);border-radius:0 1px 1px 0}
-iframe{flex:1;width:100%;border:0;display:block;background:#000}
+iframe{position:absolute;left:0;right:0;top:54px;bottom:0;height:calc(100% - 54px);width:100%;border:0;display:block;background:#000}
 .hi{position:absolute;bottom:7px;left:50%;width:138px;height:5px;margin-left:-69px;border-radius:3px;background:rgba(255,255,255,.85);z-index:3;pointer-events:none}
 .n{position:fixed;bottom:6px;left:0;right:0;text-align:center;color:#6b7694;font-size:12px}
 </style></head><body>
@@ -22,5 +22,15 @@ iframe{flex:1;width:100%;border:0;display:block;background:#000}
   <div class="hi"></div>
 </div>
 <div class="n">Mobile preview (390 px) · open index.html on your phone for the real thing</div>
-<script>try{var d=new Date();document.getElementById('t').textContent=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')}catch(e){}</script>
+<script>
+try{var d=new Date();document.getElementById('t').textContent=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')}catch(e){}
+// colour behind the status bar = the app's own top colour (so only the Dynamic Island is black)
+var fr=document.querySelector('iframe'),dev=document.querySelector('.dev');
+function pick(){try{var doc=fr.contentDocument;if(!doc)return;var e=doc.elementFromPoint(195,3),c=null;
+ while(e&&e!==doc.documentElement){var cs=fr.contentWindow.getComputedStyle(e);var bi=cs.backgroundImage,m=bi&&bi.match(/rgba?\([^)]+\)/);
+  if(m&&!/ 0\)$/.test(m[0])){c=m[0];break}
+  var bc=cs.backgroundColor;if(bc&&bc!=='rgba(0, 0, 0, 0)'){c=bc;break}e=e.parentElement}
+ if(c)dev.style.background=c}catch(x){}}
+setInterval(pick,400);fr.addEventListener('load',pick);
+</script>
 </body></html>
