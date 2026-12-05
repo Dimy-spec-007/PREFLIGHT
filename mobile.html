@@ -27,10 +27,11 @@ iframe{position:absolute;left:0;right:0;top:54px;bottom:0;height:calc(100% - 54p
 try{var d=new Date();document.getElementById('t').textContent=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')}catch(e){}
 // colour behind the status bar = the app's own top colour (so only the Dynamic Island is black)
 var fr=document.querySelector('iframe'),dev=document.querySelector('.dev');
-function pick(){try{var doc=fr.contentDocument;if(!doc)return;var lt=doc.documentElement.classList.contains('ecrew-light');dev.classList.toggle('lt',lt);if(lt){dev.style.background='#dfe9fb';return}var e=doc.elementFromPoint(195,3),c=null;
+function pick(){try{var doc=fr.contentDocument;if(!doc)return;var lt=doc.documentElement.classList.contains('ecrew-light');dev.classList.toggle('lt',lt);lt=lt?1:0;var e=doc.elementFromPoint(195,3),c=null;
  while(e&&e!==doc.documentElement){var cs=fr.contentWindow.getComputedStyle(e);var bi=cs.backgroundImage,m=bi&&bi.match(/rgba?\([^)]+\)/);
   if(m&&!/ 0\)$/.test(m[0])){c=m[0];break}
   var bc=cs.backgroundColor;if(bc&&bc!=='rgba(0, 0, 0, 0)'){c=bc;break}e=e.parentElement}
+ if(c&&lt){var m=c.match(/[\d.]+/g).slice(0,3).map(function(v){return 255-v}),k=function(a,b,d){return Math.max(0,Math.min(255,Math.round(a*m[0]+b*m[1]+d*m[2])))};c='rgb('+k(-.574,1.43,.144)+','+k(.426,.43,.144)+','+k(.426,1.43,-.856)+')'}
  if(c)dev.style.background=c}catch(x){}}
 setInterval(pick,400);fr.addEventListener('load',pick);
 </script>
