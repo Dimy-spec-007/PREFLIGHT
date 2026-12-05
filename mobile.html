@@ -14,6 +14,7 @@ html,body{margin:0;height:100%;background:#0b0f1a;display:flex;align-items:cente
 iframe{position:absolute;left:0;right:0;top:54px;bottom:0;height:calc(100% - 54px);width:100%;border:0;display:block;background:#000}
 .hi{position:absolute;bottom:7px;left:50%;width:138px;height:5px;margin-left:-69px;border-radius:3px;background:rgba(255,255,255,.85);z-index:3;pointer-events:none}
 .n{position:fixed;bottom:6px;left:0;right:0;text-align:center;color:#6b7694;font-size:12px}
+.dev.lt .sb{color:#000}.dev.lt .bars b{background:#000}.dev.lt .bat{border-color:rgba(0,0,0,.4)}.dev.lt .bat:before{background:#000}.dev.lt .bat:after{background:rgba(0,0,0,.4)}.dev.lt .hi{background:rgba(0,0,0,.8)}
 </style></head><body>
 <div class="dev">
   <div class="sb"><span id="t">9:41</span><div class="isl"></div>
@@ -26,7 +27,7 @@ iframe{position:absolute;left:0;right:0;top:54px;bottom:0;height:calc(100% - 54p
 try{var d=new Date();document.getElementById('t').textContent=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')}catch(e){}
 // colour behind the status bar = the app's own top colour (so only the Dynamic Island is black)
 var fr=document.querySelector('iframe'),dev=document.querySelector('.dev');
-function pick(){try{var doc=fr.contentDocument;if(!doc)return;var e=doc.elementFromPoint(195,3),c=null;
+function pick(){try{var doc=fr.contentDocument;if(!doc)return;var lt=doc.documentElement.classList.contains('ecrew-light');dev.classList.toggle('lt',lt);if(lt){dev.style.background='#dfe9fb';return}var e=doc.elementFromPoint(195,3),c=null;
  while(e&&e!==doc.documentElement){var cs=fr.contentWindow.getComputedStyle(e);var bi=cs.backgroundImage,m=bi&&bi.match(/rgba?\([^)]+\)/);
   if(m&&!/ 0\)$/.test(m[0])){c=m[0];break}
   var bc=cs.backgroundColor;if(bc&&bc!=='rgba(0, 0, 0, 0)'){c=bc;break}e=e.parentElement}
