@@ -2,11 +2,25 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Preflight · Mobile preview</title>
 <style>
-html,body{margin:0;height:100%;background:#0b0f1a;display:flex;align-items:center;justify-content:center;font-family:-apple-system,system-ui,sans-serif}
-.ph{width:390px;height:min(844px,calc(100vh - 32px));border-radius:46px;overflow:hidden;box-shadow:0 0 0 10px #1c2233,0 0 0 11px #343c55,0 30px 80px rgba(0,0,0,.6);background:#000}
-iframe{width:100%;height:100%;border:0;display:block}
-.n{position:fixed;bottom:8px;left:0;right:0;text-align:center;color:#6b7694;font-size:12px}
+html,body{margin:0;height:100%;background:#0b0f1a;display:flex;align-items:center;justify-content:center;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif}
+.dev{position:relative;width:390px;height:min(844px,calc(100vh - 40px));background:#000;border-radius:58px;padding:0;box-shadow:0 0 0 12px #0a0a0c,0 0 0 13px #3a3f52,0 0 0 15px #14161d,0 30px 80px rgba(0,0,0,.65);overflow:hidden;display:flex;flex-direction:column}
+.sb{flex:0 0 54px;position:relative;background:#000;color:#fff;font-size:16px;font-weight:600;display:flex;align-items:flex-end;justify-content:space-between;padding:0 30px 8px 40px;box-sizing:border-box}
+.isl{position:absolute;left:50%;top:11px;width:122px;height:35px;margin-left:-61px;background:#000;border-radius:20px;box-shadow:0 0 0 1px #15151a;z-index:3}
+.isl:before{content:"";position:absolute;right:14px;top:11px;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#1b2540,#07090f 70%)}
+.sg{display:flex;gap:6px;align-items:center}
+.sg i{display:block}
+.bars{display:flex;gap:2px;align-items:flex-end;height:11px}.bars b{width:3px;background:#fff;border-radius:1px}
+.bat{width:25px;height:12px;border:1px solid rgba(255,255,255,.55);border-radius:4px;padding:1px;box-sizing:border-box;position:relative}.bat:before{content:"";display:block;width:80%;height:100%;background:#fff;border-radius:2px}.bat:after{content:"";position:absolute;right:-3px;top:3px;width:2px;height:4px;background:rgba(255,255,255,.55);border-radius:0 1px 1px 0}
+iframe{flex:1;width:100%;border:0;display:block;background:#000}
+.hi{position:absolute;bottom:7px;left:50%;width:138px;height:5px;margin-left:-69px;border-radius:3px;background:rgba(255,255,255,.85);z-index:3;pointer-events:none}
+.n{position:fixed;bottom:6px;left:0;right:0;text-align:center;color:#6b7694;font-size:12px}
 </style></head><body>
-<div class="ph"><iframe src="index.html" title="Preflight"></iframe></div>
+<div class="dev">
+  <div class="sb"><span id="t">9:41</span><div class="isl"></div>
+    <div class="sg"><div class="bars"><b style="height:4px"></b><b style="height:6px"></b><b style="height:8px"></b><b style="height:11px"></b></div><span style="font-size:13px">5G</span><div class="bat"></div></div></div>
+  <iframe src="index.html" title="Preflight"></iframe>
+  <div class="hi"></div>
+</div>
 <div class="n">Mobile preview (390 px) · open index.html on your phone for the real thing</div>
+<script>try{var d=new Date();document.getElementById('t').textContent=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')}catch(e){}</script>
 </body></html>
