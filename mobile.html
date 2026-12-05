@@ -3,7 +3,7 @@
 <title>Preflight · Mobile preview</title>
 <style>
 html,body{margin:0;height:100%;background:#0b0f1a;display:flex;align-items:center;justify-content:center;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif}
-.dev{position:relative;width:390px;height:min(844px,calc(100vh - 40px));background:#050b1c;border-radius:58px;transition:background .3s;padding:0;box-shadow:0 0 0 12px #0a0a0c,0 0 0 13px #3a3f52,0 0 0 15px #14161d,0 30px 80px rgba(0,0,0,.65);overflow:hidden;display:flex;flex-direction:column}
+.dev{position:relative;width:390px;height:min(844px,calc(100vh - 40px));background:#050b1c;border-radius:58px;padding:0;box-shadow:0 0 0 12px #0a0a0c,0 0 0 13px #3a3f52,0 0 0 15px #14161d,0 30px 80px rgba(0,0,0,.65);overflow:hidden;display:flex;flex-direction:column}
 .sb{position:absolute;left:0;right:0;top:0;height:54px;z-index:4;pointer-events:none;color:#fff;font-size:16px;font-weight:600;display:flex;align-items:flex-end;justify-content:space-between;padding:0 30px 8px 40px;box-sizing:border-box}
 .isl{position:absolute;left:50%;top:11px;width:122px;height:35px;margin-left:-61px;background:#000;border-radius:20px;box-shadow:0 0 0 1px #15151a;z-index:3}
 .isl:before{content:"";position:absolute;right:14px;top:11px;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#1b2540,#07090f 70%)}
@@ -33,6 +33,10 @@ function pick(){try{var doc=fr.contentDocument;if(!doc)return;var lt=doc.documen
   var bc=cs.backgroundColor;if(bc&&bc!=='rgba(0, 0, 0, 0)'){c=bc;break}e=e.parentElement}
  if(c&&lt){var m=c.match(/[\d.]+/g).slice(0,3).map(function(v){return 255-v}),k=function(a,b,d){return Math.max(0,Math.min(255,Math.round(a*m[0]+b*m[1]+d*m[2])))};c='rgb('+k(-.574,1.43,.144)+','+k(.426,.43,.144)+','+k(.426,1.43,-.856)+')'}
  if(c)dev.style.background=c}catch(x){}}
-setInterval(pick,400);fr.addEventListener('load',pick);
+setInterval(pick,400);
+function hook(){try{pick();var d=fr.contentDocument,go=function(){pick();requestAnimationFrame(pick)};
+ new MutationObserver(go).observe(d.documentElement,{attributes:true,attributeFilter:['class','style']});
+ new MutationObserver(go).observe(d.head,{childList:true,subtree:true,characterData:true})}catch(e){}}
+fr.addEventListener('load',hook);
 </script>
 </body></html>
