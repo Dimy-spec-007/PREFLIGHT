@@ -87,7 +87,9 @@ html.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dar
 
 html.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark:not(.pf-rl) body .hm-nav.hm-nav{justify-content:space-between!important}
 html.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark:not(.pf-rl) body .hm-nav.hm-nav button:not([data-testid=hm-tab-brief]){flex:0 0 auto!important;padding:0 13px!important}
-html.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark:not(.pf-rl) body .hm-nav.hm-nav .hm-bub{left:0;width:0;transform:none!important;transition:left .6s cubic-bezier(.3,1.5,.5,1),width .6s cubic-bezier(.3,1.15,.5,1),opacity .2s!important}
+
+html.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark:not(.pf-rl) body .hm-nav.hm-nav .hm-bub:not(#pf-gbub){display:none!important}
+#pf-gbub{position:absolute;left:0;top:6px;bottom:auto;width:0;height:50px;pointer-events:none;opacity:0;z-index:0;transition:left .6s cubic-bezier(.3,1.5,.5,1),width .6s cubic-bezier(.3,1.15,.5,1),opacity .2s!important;transform:none!important}
 </style></head><body>
 <title>AEGEAN eCrew</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -3619,15 +3621,20 @@ function mcdu(){var bs=[].filter.call(document.querySelectorAll('.fbw button'),f
 var q=0;function run(){q=0;try{titleCase();mcdu()}catch(e){}}
 new MutationObserver(function(){if(!q)q=requestAnimationFrame(run)}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class','style']});run()})();</script><script id="pf-nav4-js">(function(){
 if(!/Mobi|iPhone|Android/i.test(navigator.userAgent)&&innerWidth>900)return;
-var geo=null;
-function setB(bub,l,w){bub.style.setProperty('left',l+'px','important');bub.style.setProperty('width',w+'px','important')}
-function sync(){[].forEach.call(document.querySelectorAll('.hm-nav'),function(n){var bub=n.querySelector('.hm-bub');if(!bub)return;var on=n.querySelector('button.on:not([data-testid=hm-tab-brief])');
- if(!on){bub.style.setProperty('opacity','0','important');return}
- var l=on.offsetLeft,w=on.offsetWidth;
- if(!bub._pf){bub._pf=1;bub.style.setProperty('transition','none','important');var g=geo&&geo.w>0?geo:{l:l,w:w};setB(bub,g.l,g.w);bub.style.setProperty('opacity','1','important');void bub.offsetWidth;bub.style.removeProperty('transition');
-  if(g.l!==l||g.w!==w)requestAnimationFrame(function(){setB(bub,l,w)});geo={l:l,w:w};return}
- bub.style.setProperty('opacity','1','important');
- if(geo&&(geo.l!==l||geo.w!==w)||bub.style.left!==l+'px'){setB(bub,l,w)}geo={l:l,w:w}})}
+var g=document.createElement('i');g.id='pf-gbub';g.className='hm-bub';var L=null,W=null;
+function put(l,w){g.style.setProperty('left',l+'px','important');g.style.setProperty('width',w+'px','important');L=l;W=w}
+function sync(){var navs=document.querySelectorAll('.hm-nav'),n=navs[navs.length-1];
+ if(!n){if(g.parentNode)g.parentNode.removeChild(g);return}
+ var on=n.querySelector('button.on:not([data-testid=hm-tab-brief])');
+ var moved=false;
+ if(g.parentNode!==n){g.style.transition='none';n.insertBefore(g,n.firstChild);if(L!==null){put(L,W)}void g.offsetWidth;g.style.transition='';moved=true}
+ if(!on){g.style.setProperty('opacity','0','important');return}
+ var l=on.offsetLeft,w=on.offsetWidth;if(!w)return;
+ g.style.setProperty('height',(n.clientHeight-12)+'px','important');g.style.setProperty('bottom','auto','important');
+ if(L===null){g.style.transition='none';put(l,w);void g.offsetWidth;g.style.transition=''}
+ else if(moved){requestAnimationFrame(function(){requestAnimationFrame(function(){put(l,w)})})}
+ else put(l,w);
+ g.style.setProperty('opacity','1','important')}
 var q=0;function run(){q=0;try{sync()}catch(e){}}
-new MutationObserver(function(){if(!q)q=requestAnimationFrame(run)}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','aria-selected']});
-addEventListener('resize',function(){geo=null;[].forEach.call(document.querySelectorAll('.hm-bub'),function(b){b._pf=0});run()});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(run);run()})();</script></body></html>
+new MutationObserver(function(m){if(m.every(function(x){return x.target===g||g.contains(x.target)}))return;if(!q)q=requestAnimationFrame(run)}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','aria-selected']});
+addEventListener('resize',function(){L=null;run()});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(run);run()})();</script></body></html>
