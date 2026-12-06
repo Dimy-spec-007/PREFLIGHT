@@ -72,7 +72,7 @@ html.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dar
 html.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark:not(.pf-rl) .crew-fab-home{display:none!important}
 html.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark:not(.pf-rl) .hm-nav{left:8px!important;right:8px!important}
 html.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark:not(.pf-rl) .hm-nav button span{letter-spacing:-.1px}
-}</style></head><body>
+}</style><style id="pf-nofbnav">@media (max-width:900px){body:has(.fbw) .hm-nav,body:has(.fbw) .pf-nav-clone{display:none!important}}</style></head><body>
 <title>AEGEAN eCrew</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3581,7 +3581,7 @@ var lastNav=null,lastIdx=0;
 document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;var b=t.closest('.hm-nav:not(.pf-nav-clone) button');if(b)lastIdx=[].indexOf.call(b.parentNode.querySelectorAll('button'),b);if(t.closest('[data-testid^=hm-m-]'))lastIdx=4},true);
 function mkClone(){var c=lastNav.cloneNode(true);c.classList.add('pf-nav-clone');var bs=c.querySelectorAll('button');[].forEach.call(bs,function(b,i){var on=i===lastIdx;b.className=on?'on ':' ';b.setAttribute('aria-selected',on?'true':'false')});var bub=c.querySelector('.hm-bub');if(bub)bub.style.transform='translateX('+(lastIdx*100)+'%)';
  c.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;e.preventDefault();var i=[].indexOf.call(c.querySelectorAll('button'),b);var home=document.querySelector('.crew-home');if(home)home.click();var tries=0,iv=setInterval(function(){var real=document.querySelector('.hm-nav:not(.pf-nav-clone)');tries++;if(real){clearInterval(iv);var rb=real.querySelectorAll('button')[i];if(rb)rb.click()}else if(tries>40)clearInterval(iv)},50)});return c}
-function navSync(){var real=document.querySelector('.hm-nav:not(.pf-nav-clone)'),clone=document.querySelector('.pf-nav-clone');
+function navSync(){var real=document.querySelector('.hm-nav:not(.pf-nav-clone)'),clone=document.querySelector('.pf-nav-clone');if(document.querySelector('.fbw')){if(clone)clone.remove();return}
  if(real){lastNav=real.cloneNode(true);if(clone)clone.remove();return}
  var home=document.querySelector('.crew-home');
  if(home&&lastNav){if(!clone)document.body.appendChild(mkClone())}else if(clone)clone.remove()}
