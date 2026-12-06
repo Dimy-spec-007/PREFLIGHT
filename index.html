@@ -87,7 +87,7 @@ html.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dar
 
 html.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark:not(.pf-rl) body .hm-nav.hm-nav{justify-content:space-between!important}
 html.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark:not(.pf-rl) body .hm-nav.hm-nav button:not([data-testid=hm-tab-brief]){flex:0 0 auto!important;padding:0 13px!important}
-html.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark:not(.pf-rl) body .hm-nav.hm-nav .hm-bub{left:0;width:0;transform:none!important;transition:left .45s cubic-bezier(.3,1.35,.5,1),width .45s cubic-bezier(.3,1.35,.5,1),opacity .2s!important}
+html.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark:not(.pf-rl) body .hm-nav.hm-nav .hm-bub{left:0;width:0;transform:none!important;transition:left .6s cubic-bezier(.3,1.5,.5,1),width .6s cubic-bezier(.3,1.15,.5,1),opacity .2s!important}
 </style></head><body>
 <title>AEGEAN eCrew</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -3619,9 +3619,15 @@ function mcdu(){var bs=[].filter.call(document.querySelectorAll('.fbw button'),f
 var q=0;function run(){q=0;try{titleCase();mcdu()}catch(e){}}
 new MutationObserver(function(){if(!q)q=requestAnimationFrame(run)}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class','style']});run()})();</script><script id="pf-nav4-js">(function(){
 if(!/Mobi|iPhone|Android/i.test(navigator.userAgent)&&innerWidth>900)return;
+var geo=null;
+function setB(bub,l,w){bub.style.setProperty('left',l+'px','important');bub.style.setProperty('width',w+'px','important')}
 function sync(){[].forEach.call(document.querySelectorAll('.hm-nav'),function(n){var bub=n.querySelector('.hm-bub');if(!bub)return;var on=n.querySelector('button.on:not([data-testid=hm-tab-brief])');
  if(!on){bub.style.setProperty('opacity','0','important');return}
- bub.style.setProperty('opacity','1','important');bub.style.setProperty('left',on.offsetLeft+'px','important');bub.style.setProperty('width',on.offsetWidth+'px','important')})}
+ var l=on.offsetLeft,w=on.offsetWidth;
+ if(!bub._pf){bub._pf=1;bub.style.setProperty('transition','none','important');var g=geo&&geo.w>0?geo:{l:l,w:w};setB(bub,g.l,g.w);bub.style.setProperty('opacity','1','important');void bub.offsetWidth;bub.style.removeProperty('transition');
+  if(g.l!==l||g.w!==w)requestAnimationFrame(function(){setB(bub,l,w)});geo={l:l,w:w};return}
+ bub.style.setProperty('opacity','1','important');
+ if(geo&&(geo.l!==l||geo.w!==w)||bub.style.left!==l+'px'){setB(bub,l,w)}geo={l:l,w:w}})}
 var q=0;function run(){q=0;try{sync()}catch(e){}}
 new MutationObserver(function(){if(!q)q=requestAnimationFrame(run)}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','aria-selected']});
-addEventListener('resize',run);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(run);run()})();</script></body></html>
+addEventListener('resize',function(){geo=null;[].forEach.call(document.querySelectorAll('.hm-bub'),function(b){b._pf=0});run()});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(run);run()})();</script></body></html>
