@@ -3631,10 +3631,10 @@ var g=document.createElement('i');g.id='pf-gbub';g.className='hm-bub';
 var C=document.createElement('i');C.id='pf-gclip';C.style.cssText='position:absolute;left:0;top:0;right:0;bottom:0;border-radius:999px;overflow:hidden;pointer-events:none;z-index:0;margin:0';C.appendChild(g);
 var cl=null,cr=null,vl=0,vr=0,tl=0,tr=0,raf=0,last=0,baseW=56;
 function draw(){var w=Math.max(8,cr-cl);g.style.setProperty('left',cl+'px','important');g.style.setProperty('width',w+'px','important');
- var sy=Math.max(.82,Math.min(1.06,Math.sqrt(baseW/w)));g.style.setProperty('transform','scaleY('+sy.toFixed(3)+')','important')}
+ var sy=Math.max(.74,Math.min(1.08,Math.pow(baseW/w,.65)));var v=(vl+vr)/2,sk=Math.max(-16,Math.min(16,-v*.014)),ty=Math.max(-3,Math.min(3,(w-baseW)*.02));g.style.setProperty('transform','translateY('+ty.toFixed(2)+'px) skewX('+sk.toFixed(2)+'deg) scaleY('+sy.toFixed(3)+')','important')}
 function step(now){var dt=Math.min(.032,(now-last)/1000||.016);last=now;
  var dir=(tl+tr)/2>=(cl+cr)/2?1:-1;
- var kL=dir>0?95:230,kR=dir>0?230:95,zL=dir>0?.5:.42,zR=dir>0?.42:.5;
+ var kL=dir>0?42:210,kR=dir>0?210:42,zL=dir>0?.78:.3,zR=dir>0?.3:.78;
  var aL=kL*(tl-cl)-2*zL*Math.sqrt(kL)*vl,aR=kR*(tr-cr)-2*zR*Math.sqrt(kR)*vr;
  vl+=aL*dt;vr+=aR*dt;cl+=vl*dt;cr+=vr*dt;draw();
  if(Math.abs(tl-cl)<.15&&Math.abs(tr-cr)<.15&&Math.abs(vl)<.5&&Math.abs(vr)<.5){cl=tl;cr=tr;vl=vr=0;draw();raf=0;return}
