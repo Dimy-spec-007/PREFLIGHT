@@ -109,6 +109,16 @@ html.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dar
 html.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark:not(.pf-rl) body .hm-nav button.on svg [fill]:not([fill=none]),html.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark:not(.pf-rl) body .hm-nav button.on svg path:not([stroke]){fill:#ff6fe0!important}
 html.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark:not(.pf-rl) body .hs.hs.hs.hs.hs .hm-pass:before{background-image:var(--pf-dots),linear-gradient(160deg,#18243b 0%,#131e33 55%,#101a2c 100%)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),inset 0 1px 0 rgba(255,255,255,.12),0 18px 40px -18px rgba(0,0,0,.7)!important}
 </style>
+<style id="pf-home">
+@media(max-width:900px){
+html.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark:not(.pf-rl) body .hs.hs.hs.hs.hs .hm-pass{grid-template-rows:64px 80px 64px 52px auto auto!important}
+html.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark:not(.pf-rl) body .hs.hs.hs.hs.hs .hm-pass:after{display:none!important}
+html.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark:not(.pf-rl) body .hs.hs.hs.hs.hs .hm-pass .hm-go{background:linear-gradient(135deg,#f857d6,#c91fa5)!important;color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 22px -8px rgba(248,87,214,.6)!important}
+html.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark:not(.pf-rl) body .hm-tm>div[data-z]::after{content:attr(data-z);font-size:12px;line-height:14px;color:rgba(255,255,255,.62);font-variant-numeric:tabular-nums;margin-top:2px}
+html.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark:not(.pf-rl) body .hm-list button.pf-dup{display:none!important}
+html.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark:not(.pf-rl) body .hs-m.hm,html.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark:not(.pf-rl) body .hs.hm{padding-bottom:calc(130px + env(safe-area-inset-bottom))!important}
+}
+</style>
 </head><body>
 <title>AEGEAN eCrew</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -3696,4 +3706,15 @@ function closed(ov){var m=ov.querySelector&&ov.querySelector('.pf-bm');if(!m)ret
  var done=function(){if(ov.parentNode)ov.parentNode.removeChild(ov)};
  if(an)an.onfinish=done;else done();setTimeout(done,600)}
 new MutationObserver(function(ms){ms.forEach(function(m){[].forEach.call(m.addedNodes,function(n){if(n.nodeType!==1)return;var x=n.matches&&n.matches('.pf-bm')?n:(n.querySelector&&n.querySelector('.pf-bm'));if(x&&!info.has(x))requestAnimationFrame(function(){opened(x)})});
- [].forEach.call(m.removedNodes,function(n){if(n.nodeType!==1||n.dataset&&n.dataset.pfGone)return;if(n.querySelector&&n.querySelector('.pf-bm')&&n.parentNode===null){n.dataset.pfGone='1';closed(n)}})})}).observe(document.body,{childList:true,subtree:true})})();</script></body></html>
+ [].forEach.call(m.removedNodes,function(n){if(n.nodeType!==1||n.dataset&&n.dataset.pfGone)return;if(n.querySelector&&n.querySelector('.pf-bm')&&n.parentNode===null){n.dataset.pfGone='1';closed(n)}})})}).observe(document.body,{childList:true,subtree:true})})();</script><script id="pf-home-js">(function(){
+function off(){try{var d=new Date(),f=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Athens',hour12:false,hour:'2-digit',minute:'2-digit',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(d),g={};f.forEach(function(p){g[p.type]=p.value});var l=Date.UTC(+g.year,g.month-1,+g.day,+g.hour%24,+g.minute);return Math.round((l-Math.floor(d.getTime()/60000)*60000)/60000)}catch(e){return 120}}
+function z(t){var m=/(\d{1,2}):(\d{2})/.exec(t||'');if(!m)return '';var x=((+m[1]*60+ +m[2]-off())%1440+1440)%1440;return String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0')+'Z'}
+function run(){
+ document.querySelectorAll('.hm-tm>div').forEach(function(d){var b=d.querySelector('b');if(!b)return;var v=z(b.textContent);if(v&&d.getAttribute('data-z')!==v)d.setAttribute('data-z',v)});
+ var fn=document.querySelector('.hm-pass .hm-fn'),list=document.querySelector('.hm-list');
+ if(fn&&list){var id=fn.textContent.trim(),vis=0,n=0;list.querySelectorAll('button').forEach(function(b){var dup=b.textContent.trim().indexOf(id)===0;b.classList.toggle('pf-dup',dup);if(!dup)vis++;n++});
+  var h=list.previousElementSibling;if(h&&h.classList.contains('hm-h2')){h.style.display=vis?'':'none';list.style.display=vis?'':'none'}}
+}
+var t=0;new MutationObserver(function(){clearTimeout(t);t=setTimeout(run,60)}).observe(document.body,{childList:true,subtree:true,characterData:true});run();
+})();</script>
+</body></html>
