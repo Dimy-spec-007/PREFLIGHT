@@ -278,7 +278,7 @@ html.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dar
 html.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark:not(.pf-rl) body .hs.hs.hs.hs.hs.hs.hs.hs .pf-clone .hm-tm>div:first-child small{display:none!important}
 html.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark:not(.pf-rl) body .pf-tiles .pf-row{scroll-padding-left:16px}
 }</style><style id="pf-home3c">@media(max-width:900px){html.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark:not(.pf-rl) body .hs.hs.hs.hs.hs.hs.hs.hs .pf-clone .hm-rt{padding:0!important;min-height:0!important;margin-top:0!important}html.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark:not(.pf-rl) body .hs.hs.hs.hs.hs.hs.hs.hs .pf-clone .hm-ap b{line-height:1.05!important;margin:0!important;padding:0!important}html.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark:not(.pf-rl) body .hs.hs.hs.hs.hs.hs.hs.hs .pf-clone .hm-k{margin-bottom:0!important}}</style><style id="pf-home3d">@media(max-width:900px){
-html.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark:not(.pf-rl) body .hs.hs.hs.hs.hs.hs.hs.hs .pf-car{scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scroll-behavior:smooth;padding-right:0!important}
+html.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark:not(.pf-rl) body .hs.hs.hs.hs.hs.hs.hs.hs .pf-car{scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding-right:0!important}
 html.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark:not(.pf-rl) body .hs.hs.hs.hs.hs.hs.hs.hs .pf-car>.hm-pass.pf-clone{flex:0 0 calc(100% - 44px)!important;scroll-snap-stop:normal!important;will-change:transform,opacity}
 html.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark:not(.pf-rl) body .hs.hs.hs.hs.hs.hs.hs.hs .pf-car>.hm-pass.pf-clone:last-child{margin-right:16px!important}
 html.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark:not(.pf-rl) body .pf3-dots{display:flex;justify-content:center;gap:6px;margin:12px 0 0}
@@ -3941,11 +3941,12 @@ function run(){
  var later=rows.filter(function(r){return r.f!==first});
  var sig=[now,max,dep,rows.length,mins,later.length&&later[0].f].join('|');
  var anchor=car||orig,ex=document.querySelector('.pf-tiles');
- if(!ex||ex.dataset.sig!==sig||ex.previousElementSibling!==anchor){
+ var pv=ex&&ex.previousElementSibling,okpos=pv===anchor||(pv&&pv.classList.contains('pf3-dots')&&pv.previousElementSibling===anchor);
+ if(!ex||ex.dataset.sig!==sig||!okpos){
   rm();
   var t=document.createElement('div');t.className='pf-tiles';t.dataset.sig=sig;
   t.innerHTML='<div class="pf-oh"><h3>Overview</h3><small>YOUR FLIGHT DAY</small></div><div class="pf-row">'+tile('Briefing',now+'/'+max,'sections')+tile('Departs in',dep,du)+tile('Flights today',String(rows.length),'sectors')+tile('Block time',fmt(mins),'planned')+'</div>';
-  anchor.after(t);
+  var dn=anchor.nextElementSibling;(dn&&dn.classList.contains('pf3-dots')?dn:anchor).after(t);
   if(later.length){var r=later[0],l=document.createElement('div');l.className='pf-later';l.innerHTML='<div class="pf-lh">Later today</div><div class="pf-lr"><span class="pf-lf">'+r.f+'</span><span class="pf-lrt">'+r.a+' \u2192 '+r.b+'</span><span class="pf-ltm">'+r.t+' LT</span></div>';t.after(l)}
   if(now>0&&now<max){var b=document.createElement('button');b.type='button';b.className='pf-mini';b.innerHTML='<i></i><span>Briefing in progress</span><em>'+now+'/'+max+' \u203a</em>';b.addEventListener('click',function(){var g=orig.querySelector('.hm-go');if(g)g.click()});document.body.appendChild(b)}
  }
@@ -3963,7 +3964,7 @@ function run(){var car=document.querySelector('.pf-car');if(!car)return;var cs=c
  if(cs.length>=2){var r=cs[1];if(!r.classList.contains('pf3-ret')){r.classList.add('pf3-ret');var g=r.querySelector('.hm-go'),f=cs[0].querySelector('.hm-fn');if(g){g.disabled=true;g.textContent='After '+(f?f.textContent.trim():'first flight')}}}
  var d=car.nextElementSibling;if(!d||!d.classList.contains('pf3-dots')){d=document.createElement('div');d.className='pf3-dots';d.setAttribute('aria-hidden','true');car.after(d)}
  if(d.children.length!==cs.length){d.innerHTML='';for(var i=0;i<cs.length;i++)d.appendChild(document.createElement('i'))}
- var mx=Math.max(1,car.scrollWidth-car.clientWidth),a=car.scrollLeft/mx>.5?1:0;for(var j=0;j<d.children.length;j++)d.children[j].className=j===a?'on':''}
+ var mx=Math.max(1,car.scrollWidth-car.clientWidth),a=car.scrollLeft/mx>.5?1:0;if(d.dataset.a!==String(a)){d.dataset.a=String(a);for(var j=0;j<d.children.length;j++)d.children[j].className=j===a?'on':''}}
 var t=0;function q(){clearTimeout(t);t=setTimeout(run,40)}
 new MutationObserver(q).observe(document.body,{childList:true,subtree:true});
 document.addEventListener('scroll',function(e){if(e.target&&e.target.classList&&e.target.classList.contains('pf-car'))run()},true);
