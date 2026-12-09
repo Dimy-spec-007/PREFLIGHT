@@ -4024,5 +4024,5 @@ function apply(){document.querySelectorAll('.pf-car>.pf-clone').forEach(function
  if(!p){p=document.createElement('div');p.className='pf-wxp';var b=document.createElement('b');p.appendChild(b);c.appendChild(p)}
  var q=c.querySelector('.pf-wxc');if(!q){q=document.createElement('a');q.className='pf-wxc';q.href='https://open-meteo.com/';q.target='_blank';q.rel='noopener noreferrer';q.textContent='Weather data by Open-Meteo.com';c.appendChild(q)}
  var b2=p.firstChild;if(b2.textContent!==txt)b2.textContent=txt})}
-setInterval(apply,2500);setTimeout(apply,600);
+var q=0;function sch(){if(q)return;q=1;requestAnimationFrame(function(){q=0;apply()})}new MutationObserver(sch).observe(document.body,{childList:true,subtree:true});document.addEventListener('visibilitychange',sch);setInterval(apply,30000);sch();
 })();</script></body></html>
