@@ -4021,7 +4021,7 @@ function apply(){document.querySelectorAll('.pf-car>.pf-clone').forEach(function
  var go=c.querySelector('.hm-go'),L=/[Ͱ-Ͽ]/.test(go?go.textContent:'')?'el':'en';
  if(c.getAttribute('data-wx')!==d.k)c.setAttribute('data-wx',d.k);
  var txt=ic+' · '+d.tp+'° · '+N[L][d.k]+' · '+d.w+' kt',p=c.querySelector('.pf-wxp');
- if(!p){p=document.createElement('div');p.className='pf-wxp';var b=document.createElement('b'),l=document.createElement('a');l.href='https://open-meteo.com/';l.target='_blank';l.rel='noopener noreferrer';l.textContent='Weather: Open-Meteo.com';p.appendChild(b);p.appendChild(l);c.appendChild(p)}
+ if(!p){p=document.createElement('div');p.className='pf-wxp';var b=document.createElement('b');p.appendChild(b);c.appendChild(p)}
  var b2=p.firstChild;if(b2.textContent!==txt)b2.textContent=txt})}
 setInterval(apply,2500);setTimeout(apply,600);
 })();</script></body></html>
