@@ -281,11 +281,8 @@ html.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dar
 html.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark:not(.pf-rl) body .hs.hs.hs.hs.hs.hs.hs.hs .pf-car{scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding-right:0!important}
 html.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark:not(.pf-rl) body .hs.hs.hs.hs.hs.hs.hs.hs .pf-car>.hm-pass.pf-clone{flex:0 0 calc(100% - 44px)!important;scroll-snap-stop:normal!important;will-change:transform,opacity}
 html.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark:not(.pf-rl) body .hs.hs.hs.hs.hs.hs.hs.hs .pf-car>.hm-pass.pf-clone:last-child{margin-right:16px!important}
-html.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark:not(.pf-rl) body .pf3-dots{display:flex;justify-content:center;gap:6px;margin:12px 0 0}
-html.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark:not(.pf-rl) body .pf3-dots i{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.28)}
-html.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark:not(.pf-rl) body .pf3-dots i.on{width:18px;background:#fbba22}
 html.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark:not(.pf-rl) body .hs.hs.hs.hs.hs.hs.hs.hs .pf-car>.hm-pass.pf-clone.pf3-ret .hm-go{background:rgba(255,255,255,.14)!important;color:rgba(255,255,255,.7)!important;pointer-events:none}
-}</style></head><body>
+}</style><style id="pf-home3e">@media(max-width:900px){html.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark:not(.pf-rl) body .hs.hs.hs.hs.hs.hs.hs.hs .pf-car{overflow-x:auto!important;overflow-y:hidden!important;touch-action:pan-x pan-y}}</style></head><body>
 <title>AEGEAN eCrew</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3961,12 +3958,7 @@ function run(){document.querySelectorAll('.pf-car>.pf-clone').forEach(function(c
 var t=0;new MutationObserver(function(){clearTimeout(t);t=setTimeout(run,60)}).observe(document.body,{childList:true,subtree:true});setTimeout(run,200);
 })();</script><script id="pf-home3b-js">(function(){
 function run(){var car=document.querySelector('.pf-car');if(!car)return;var cs=car.querySelectorAll('.pf-clone');
- if(cs.length>=2){var r=cs[1];if(!r.classList.contains('pf3-ret')){r.classList.add('pf3-ret');var g=r.querySelector('.hm-go'),f=cs[0].querySelector('.hm-fn');if(g){g.disabled=true;g.textContent='After '+(f?f.textContent.trim():'first flight')}}}
- var d=car.nextElementSibling;if(!d||!d.classList.contains('pf3-dots')){d=document.createElement('div');d.className='pf3-dots';d.setAttribute('aria-hidden','true');car.after(d)}
- if(d.children.length!==cs.length){d.innerHTML='';for(var i=0;i<cs.length;i++)d.appendChild(document.createElement('i'))}
- var mx=Math.max(1,car.scrollWidth-car.clientWidth),a=car.scrollLeft/mx>.5?1:0;if(d.dataset.a!==String(a)){d.dataset.a=String(a);for(var j=0;j<d.children.length;j++)d.children[j].className=j===a?'on':''}}
-var t=0;function q(){clearTimeout(t);t=setTimeout(run,40)}
-new MutationObserver(q).observe(document.body,{childList:true,subtree:true});
-document.addEventListener('scroll',function(e){if(e.target&&e.target.classList&&e.target.classList.contains('pf-car'))run()},true);
+ if(cs.length>=2){var r=cs[1];if(!r.classList.contains('pf3-ret')){r.classList.add('pf3-ret');var g=r.querySelector('.hm-go'),f=cs[0].querySelector('.hm-fn');if(g){g.disabled=true;g.textContent='After '+(f?f.textContent.trim():'first flight')}}}}
+var t=0;new MutationObserver(function(){clearTimeout(t);t=setTimeout(run,40)}).observe(document.body,{childList:true,subtree:true});
 setTimeout(run,250);
 })();</script></body></html>
