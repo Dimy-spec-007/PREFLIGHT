@@ -318,7 +318,7 @@ html.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dar
 html.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark:not(.pf-rl) body .hs.hs.hs.hs.hs.hs.hs.hs .pf-car>.hm-pass.pf-clone .pf-wxp{position:absolute!important;top:7px;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none;white-space:nowrap}
 html.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark:not(.pf-rl) body .hs.hs.hs.hs.hs.hs.hs.hs .pf-car>.hm-pass.pf-clone .pf-wxp b{font:600 12px/1 -apple-system,system-ui,sans-serif;color:#fff;padding:6px 11px;border-radius:999px;background:rgba(0,0,0,.3);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 html.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark:not(.pf-rl) body .hs.hs.hs.hs.hs.hs.hs.hs .pf-car>.hm-pass.pf-clone .pf-wxp a{font:500 9px/1 -apple-system,system-ui,sans-serif;color:rgba(255,255,255,.7);text-decoration:none;pointer-events:auto;padding:2px 4px}
-}</style></head><body>
+}</style><style id="pf-wxc">@media(max-width:900px){html.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark.ecrew-dark:not(.pf-rl) body .hs.hs.hs.hs.hs.hs.hs.hs .pf-car>.hm-pass.pf-clone .pf-wxc{position:absolute!important;right:22px;bottom:10px;z-index:2;font:500 9px/1 -apple-system,system-ui,sans-serif;color:rgba(255,255,255,.62);text-decoration:none;padding:4px 2px}}</style></head><body>
 <title>AEGEAN eCrew</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -4022,6 +4022,7 @@ function apply(){document.querySelectorAll('.pf-car>.pf-clone').forEach(function
  if(c.getAttribute('data-wx')!==d.k)c.setAttribute('data-wx',d.k);
  var txt=ic+' · '+d.tp+'° · '+N[L][d.k]+' · '+d.w+' kt',p=c.querySelector('.pf-wxp');
  if(!p){p=document.createElement('div');p.className='pf-wxp';var b=document.createElement('b');p.appendChild(b);c.appendChild(p)}
+ var q=c.querySelector('.pf-wxc');if(!q){q=document.createElement('a');q.className='pf-wxc';q.href='https://open-meteo.com/';q.target='_blank';q.rel='noopener noreferrer';q.textContent='Weather data by Open-Meteo.com';c.appendChild(q)}
  var b2=p.firstChild;if(b2.textContent!==txt)b2.textContent=txt})}
 setInterval(apply,2500);setTimeout(apply,600);
 })();</script></body></html>
