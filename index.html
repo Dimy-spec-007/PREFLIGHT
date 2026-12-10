@@ -4399,4 +4399,12 @@ function tick(){raf=0;build()}
 function sched(){if(!raf)raf=requestAnimationFrame(tick)}
 new MutationObserver(sched).observe(document.getElementById('root')||document.body,{childList:true,subtree:true});
 build();
+})();</script><script id="pf-daychange-js">(function(){if(!/Mobi|iPhone|Android/i.test(navigator.userAgent)&&innerWidth>900)return;
+var day=new Date().toDateString(),lt=0,done=0;
+function stale(){return new Date().toDateString()!==day}
+function go(){if(done)return;done=1;try{location.reload()}catch(e){}}
+['touchstart','pointerdown','keydown'].forEach(function(t){addEventListener(t,function(){lt=Date.now()},{passive:true,capture:true})});
+function resumed(){if(document.visibilityState==='visible'&&stale())go()}
+document.addEventListener('visibilitychange',resumed);addEventListener('pageshow',resumed);addEventListener('focus',resumed);
+setInterval(function(){if(document.visibilityState==='visible'&&stale()&&Date.now()-lt>15000)go()},20000);
 })();</script></body></html>
