@@ -4281,18 +4281,19 @@ function fillCrew(P,l){title(P,'Crew','Assigned to your duty');
    var go=function(){if(q.bio)bioPage(q);else{closeAll();if(window.__pfOpsGo)window.__pfOpsGo()}};r.addEventListener('click',go);r.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});P.b.appendChild(r)})})}
 function sanitize(html){var t=document.createElement('template');t.innerHTML=html;[].slice.call(t.content.querySelectorAll('script,iframe,object,embed,link,style')).forEach(function(x){x.remove()});[].slice.call(t.content.querySelectorAll('*')).forEach(function(x){[].slice.call(x.attributes).forEach(function(a){if(/^on/i.test(a.name))x.removeAttribute(a.name)})});return t.content}
 function dotsFor(car,dots,idx){var ds=[].slice.call(dots.children),q=0;car.addEventListener('scroll',function(){if(q)return;q=1;requestAnimationFrame(function(){q=0;var n=idx(car);ds.forEach(function(d,i){d.className=i===n?'on':''})})},{passive:true})}
+function fit(P,car){requestAnimationFrame(function(){requestAnimationFrame(function(){var b=P.b,z=1,i=0;car.style.zoom='';while(b.scrollHeight>b.clientHeight+1&&i<12){z=Math.max(.55,z*(b.clientHeight/b.scrollHeight)*.985);car.style.zoom=String(z);i++;if(z<=.55)break}if(z<1){var m=(-18/z)+'px',pd=(18/z)+'px';car.style.marginLeft=m;car.style.marginRight=m;if(car.classList.contains('pfc-car')){car.style.paddingLeft=pd;car.style.paddingRight=pd;car.style.scrollPaddingLeft=pd}else{[].slice.call(car.children).forEach(function(x){x.style.paddingLeft=pd;x.style.paddingRight=pd})}}})})}
 function fillFlights(P,f){title(P,'Flights today',f.length+(f.length===1?' sector':' sectors'));
  var car=el('div','pfc-car'),dots=el('div','pfc-dots');
  f.forEach(function(html,i){var sl=el('div','pfc-slide'),w=el('div','crew-shell pf2 pfc-fw');w.appendChild(sanitize(html));sl.appendChild(w);car.appendChild(sl);var d=el('i');if(!i)d.className='on';dots.appendChild(d)});
  dotsFor(car,dots,function(c){var sl=c.children,best=0,bd2=1e9,mid=c.scrollLeft+c.clientWidth/2;for(var i=0;i<sl.length;i++){var m=sl[i].offsetLeft+sl[i].offsetWidth/2,dd=Math.abs(m-mid);if(dd<bd2){bd2=dd;best=i}}return best});
- P.b.appendChild(car);if(f.length>1)P.b.appendChild(dots)}
+ P.b.appendChild(car);if(f.length>1)P.b.appendChild(dots);fit(P,car)}
 function fillStand(P,f,lab){title(P,lab,f.length+(f.length===1?' sector':' sectors'));
  var car=el('div','pfs-car'),dots=el('div','pfc-dots');
  f.forEach(function(x,i){var s=el('div','pfs-s'),hero=el('div','pfs-hero');hero.appendChild(el('i',null,x.kind));hero.appendChild(el('b',null,x.val));hero.appendChild(el('em',null,(x.c?x.c+' · ':'')+x.a));s.appendChild(hero);
   var g=el('div','pfs-g');function row(a,b){if(!b)return;var d=el('div');d.appendChild(el('span',null,a));d.appendChild(el('b',null,b));g.appendChild(d)}
   row('Terminal',x.term);row('Zone',x.zone);row('Flight',x.n+(x.sx?' · '+x.sx:''));row('Route',x.a+' → '+x.b);row('Departure',x.t+(x.z?' · '+x.z:''));s.appendChild(g);car.appendChild(s);var d=el('i');if(!i)d.className='on';dots.appendChild(d)});
  dotsFor(car,dots,function(c){return Math.round(c.scrollLeft/c.clientWidth)});
- P.b.appendChild(car);if(f.length>1)P.b.appendChild(dots)}
+ P.b.appendChild(car);if(f.length>1)P.b.appendChild(dots);fit(P,car)}
 function open(sel,fill){if(wrap||closing)return;var t=document.querySelector(sel),T=120;if(t){var rr=t.getBoundingClientRect();T=Math.round(rr.top-((t.offsetHeight||rr.height)-rr.height)/2)}T=Math.max(60,Math.min(T,innerHeight-300));
  bk=el('div','pfr-bk');bk.addEventListener('click',closeAll);wrap=el('div','pfr');wrap.style.top=T+'px';wrap.setAttribute('role','dialog');wrap.setAttribute('aria-modal','true');document.body.appendChild(bk);document.body.appendChild(wrap);fill(page())}
 window.__pfCrew=function(){var l=crew();if(l){open('.pf-tiles .pf-tcw',function(P){fillCrew(P,l)});return}if(origC)origC()};
