@@ -338,6 +338,13 @@ body.pfc-load .pfc-bd{background:rgba(0,0,0,.97)}
 .pfc-r div span{display:block;font-size:13px;color:rgba(235,235,245,.6);margin-top:1px}
 .pfc-r i{font-style:normal;font-size:24px;color:rgba(235,235,245,.35)}
 .pfc-m{padding:22px 4px;color:rgba(235,235,245,.6);font-size:14px}
+.pfc-cover{position:fixed;inset:0;z-index:99995;background:#000;opacity:1}.pfc-cover.off{opacity:0;transition:opacity .3s;pointer-events:none}
+.pfc-bk{font-size:26px;padding-bottom:3px}
+.pfc-big{width:64px;height:64px;border-radius:14px;font-size:22px}
+.pfc-c{background:rgba(0,0,0,.38);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:11px 14px;margin-bottom:8px}
+.pfc-c dt{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(235,235,245,.6)}
+.pfc-c dd{margin:3px 0 0;font-size:15px;line-height:1.35}
+.pfc-n{font-size:12px;color:rgba(235,235,245,.5);padding:6px 4px 2px}
 </style></head><body>
 <title>AEGEAN eCrew</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -4047,26 +4054,43 @@ function apply(){document.querySelectorAll('.pf-car>.pf-clone').forEach(function
  var b2=p.firstChild;if(b2.textContent!==txt)b2.textContent=txt})}
 var q=0;function sch(){if(q)return;q=1;requestAnimationFrame(function(){q=0;apply()})}new MutationObserver(sch).observe(document.body,{childList:true,subtree:true});document.addEventListener('visibilitychange',sch);setInterval(apply,30000);sch();
 })();</script><script id="pf-crewsheet-js">(function(){
-var KEY='pfcrew1',bd=null;
+var KEY='pfcrew2',bd=null,booted=false,busy=false;
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function today(){return new Date().toDateString()}
-function load(){try{var c=JSON.parse(sessionStorage.getItem(KEY));return c&&c.d===today()&&c.l&&c.l.length?c.l:null}catch(e){return null}}
-function save(l){try{sessionStorage.setItem(KEY,JSON.stringify({d:today(),l:l}))}catch(e){}}
-function read(){var o=[];document.querySelectorAll('[data-testid^="fo-ph-"]').forEach(function(r){var b=r.querySelector('b'),sp=r.querySelector('div>span:not(.crew-face)'),im=r.querySelector('img'),f=r.querySelector('.crew-face');if(!b)return;o.push({k:r.getAttribute('data-testid'),n:b.textContent.trim(),r:sp?sp.textContent.trim():'',img:im?im.src:'',ini:f?f.textContent.trim():b.textContent.trim().charAt(0),bg:f?f.style.background:''})});return o}
+function load(){try{var c=JSON.parse(localStorage.getItem(KEY));return c&&c.d===today()&&c.l&&c.l.length?c.l:null}catch(e){return null}}
+function save(l){try{localStorage.setItem(KEY,JSON.stringify({d:today(),l:l}))}catch(e){}}
+function rows(){return [].slice.call(document.querySelectorAll('[data-testid^="fo-ph-"]'))}
+function readRow(r){var b=r.querySelector('b'),sp=r.querySelector('div>span:not(.crew-face)'),im=r.querySelector('img'),f=r.querySelector('.crew-face');return {k:r.getAttribute('data-testid'),n:b?b.textContent.trim():'',r:sp?sp.textContent.trim():'',img:im?im.src:'',ini:f?f.textContent.trim():(b?b.textContent.trim().charAt(0):''),bg:f?f.style.background:''}}
+function readBio(){var bio=document.querySelector('.pf-bio');if(!bio)return null;var h=bio.querySelector('.pf-bio-h');if(!h)return null;var t=h.querySelector('b'),s=h.querySelector('div>span:not(.crew-face)'),im=h.querySelector('img'),f=h.querySelector('.crew-face'),items=[];
+ bio.querySelectorAll('dl>div').forEach(function(d){var a=d.querySelector('dt'),b=d.querySelector('dd');if(a&&b)items.push([a.textContent.trim(),b.textContent.trim()])});
+ var p=null;[].slice.call(bio.children).forEach(function(c){if(c.tagName==='P')p=c});
+ return {t:t?t.textContent.trim():'',s:s?s.textContent.trim():'',img:im?im.src:'',ini:f?f.textContent.trim():'',bg:f?f.style.background:'',items:items,note:p?p.textContent.trim():''}}
 function homeNav(){var h=[].slice.call(document.querySelectorAll('.hm-nav button')).filter(function(x){return /Home/.test(x.textContent)})[0];if(h)h.click()}
+function waitFor(fn,ms,cb){var k=0,iv=setInterval(function(){var v=fn();if(v){clearInterval(iv);cb(v)}else if(++k>ms/25){clearInterval(iv);cb(null)}},25)}
+function harvest(done){waitFor(function(){return rows().length&&rows()},4000,function(rs){if(!rs){done(null);return}
+ var out=rs.map(readRow),i=0;
+ (function next(){if(i>=out.length){done(out);return}var r=rows()[i];if(!r){i++;next();return}r.click();
+  waitFor(readBio,1000,function(b){if(b)out[i].bio=b;var x=document.querySelector('.pf-bio-h button');if(x)x.click();waitFor(function(){return !document.querySelector('.pf-bio')},500,function(){i++;next()})})})()})}
+function fetchAll(done){if(!window.__pfOpsGo){done(null);return}window.__pfOpsGo(function(){harvest(function(l){if(l)save(l);homeNav();setTimeout(function(){done(l)},450)})})}
 function close(){if(!bd)return;var b=bd;bd=null;document.body.classList.remove('pfc-load');b.classList.remove('on');setTimeout(function(){b.remove()},220)}
-function fill(sheet,l,msg){var box=sheet.querySelector('.pfc-body');box.textContent='';
- if(!l){box.appendChild(el('div','pfc-m',msg||'Loading crew…'));return}
- var gr=[['Flight crew',l.filter(function(x){return /cpt|fo$/.test(x.k)})],['Cabin crew',l.filter(function(x){return !/cpt|fo$/.test(x.k)})]];
- gr.forEach(function(g){if(!g[1].length)return;box.appendChild(el('div','pfc-s',g[0]));g[1].forEach(function(p){var r=el('div','pfc-r');r.setAttribute('role','button');r.tabIndex=0;var a;if(p.img){a=el('img','pfc-a');a.src=p.img;a.alt=''}else{a=el('span','pfc-a',p.ini);if(p.bg)a.style.background=p.bg;else a.style.background='#0e7490'}
- var d=el('div');d.appendChild(el('b',null,p.n));d.appendChild(el('span',null,p.r));r.appendChild(a);r.appendChild(d);r.appendChild(el('i',null,'›'));
- var go=function(){close();if(window.__pfOpsGo)window.__pfOpsGo(function(){var k=0,iv=setInterval(function(){var row=[].slice.call(document.querySelectorAll('[data-testid^="fo-ph-"]')).filter(function(x){var b=x.querySelector('b');return b&&b.textContent.trim()===p.n})[0];if(row){clearInterval(iv);setTimeout(function(){row.click()},250)}else if(++k>60)clearInterval(iv)},50)})};
- r.addEventListener('click',go);r.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});box.appendChild(r)})})}
-function open(l){close();bd=el('div','pfc-bd');var sh=el('div','pfc');sh.setAttribute('role','dialog');sh.setAttribute('aria-modal','true');
- var h=el('div','pfc-h'),t=el('div');t.appendChild(el('b',null,'Crew'));t.appendChild(el('span',null,'Assigned to your duty · tap a name for the profile'));var x=el('button','pfc-x','✕');x.type='button';x.setAttribute('aria-label','Close');x.addEventListener('click',close);h.appendChild(t);h.appendChild(x);sh.appendChild(h);sh.appendChild(el('div','pfc-body'));
- bd.appendChild(sh);bd.addEventListener('click',function(e){if(e.target===bd)close()});sh.addEventListener('click',function(e){e.stopPropagation()});document.body.appendChild(bd);fill(sh,l);requestAnimationFrame(function(){requestAnimationFrame(function(){bd&&bd.classList.add('on')})});return sh}
+function avatar(p,cls){var a;if(p.img){a=el('img',cls);a.src=p.img;a.alt=''}else{a=el('span',cls,p.ini);a.style.background=p.bg||'#0e7490'}return a}
+function render(sh,l,view,msg){var h=sh.querySelector('.pfc-h');h.textContent='';var box=sh.querySelector('.pfc-body');box.textContent='';
+ var p=view!=null&&l?l[view]:null,bio=p&&p.bio;
+ if(bio){var bk=el('button','pfc-x pfc-bk','‹');bk.type='button';bk.setAttribute('aria-label','Back');bk.addEventListener('click',function(){render(sh,l,null)});h.appendChild(bk);var av=avatar({img:bio.img,ini:bio.ini,bg:bio.bg},'pfc-a pfc-big');h.appendChild(av);var t=el('div');t.appendChild(el('b',null,bio.t||p.n));t.appendChild(el('span',null,bio.s||p.r));h.appendChild(t);
+  bio.items.forEach(function(it){var c=el('div','pfc-c');c.appendChild(el('dt',null,it[0]));c.appendChild(el('dd',null,it[1]));box.appendChild(c)});if(bio.note)box.appendChild(el('div','pfc-n',bio.note))}
+ else{var t2=el('div');t2.appendChild(el('b',null,'Crew'));t2.appendChild(el('span',null,'Assigned to your duty'));h.appendChild(t2);
+  if(!l){box.appendChild(el('div','pfc-m',msg||'Loading crew…'))}
+  else[['Flight crew',l.filter(function(x){return /cpt|fo$/.test(x.k)})],['Cabin crew',l.filter(function(x){return !/cpt|fo$/.test(x.k)})]].forEach(function(g){if(!g[1].length)return;box.appendChild(el('div','pfc-s',g[0]));g[1].forEach(function(q){var r=el('div','pfc-r');r.setAttribute('role','button');r.tabIndex=0;var d=el('div');d.appendChild(el('b',null,q.n));d.appendChild(el('span',null,q.r));r.appendChild(avatar(q,'pfc-a'));r.appendChild(d);r.appendChild(el('i',null,'›'));var idx=l.indexOf(q),go=function(){if(q.bio)render(sh,l,idx);else{close();if(window.__pfOpsGo)window.__pfOpsGo()}};r.addEventListener('click',go);r.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});box.appendChild(r)})})}
+ var x=el('button','pfc-x','✕');x.type='button';x.setAttribute('aria-label','Close');x.addEventListener('click',close);h.appendChild(x);sh.scrollTop=0}
+function open(l){close();bd=el('div','pfc-bd');var sh=el('div','pfc');sh.setAttribute('role','dialog');sh.setAttribute('aria-modal','true');sh.appendChild(el('div','pfc-h'));sh.appendChild(el('div','pfc-body'));
+ bd.appendChild(sh);bd.addEventListener('click',function(e){if(e.target===bd)close()});sh.addEventListener('click',function(e){e.stopPropagation()});document.body.appendChild(bd);render(sh,l,null);requestAnimationFrame(function(){requestAnimationFrame(function(){bd&&bd.classList.add('on')})});return sh}
 window.__pfCrew=function(){var c=load();if(c){open(c);return}
- var sh=open(null);if(!window.__pfOpsGo){fill(sh,null,'Crew not available');return}
- document.body.classList.add('pfc-load');
- window.__pfOpsGo(function(){var k=0,mine=bd,iv=setInterval(function(){var l=read();if(l.length){clearInterval(iv);save(l);homeNav();setTimeout(function(){document.body.classList.remove('pfc-load');if(bd===mine)fill(sh,l)},450)}else if(++k>80){clearInterval(iv);homeNav();setTimeout(function(){document.body.classList.remove('pfc-load');if(bd===mine)fill(sh,null,'Crew not available right now.')},450)}},50)})};
+ var sh=open(null),mine=bd;document.body.classList.add('pfc-load');
+ fetchAll(function(l){document.body.classList.remove('pfc-load');if(bd===mine)render(sh,l,null,'Crew not available right now.')})};
+function boot(){if(booted)return;if(!document.querySelector('.hs-m.hm'))return;booted=true;if(load())return;
+ var cv=el('div','pfc-cover');document.body.appendChild(cv);busy=true;
+ var end=function(){busy=false;cv.classList.add('off');setTimeout(function(){cv.remove()},320)};
+ var tm=setTimeout(end,9000);
+ waitFor(function(){return window.__pfOpsGo&&document.querySelector('.pf-tcrew')},3000,function(ok){if(!ok){clearTimeout(tm);end();return}fetchAll(function(){clearTimeout(tm);end()})})}
+new MutationObserver(boot).observe(document.body,{childList:true,subtree:true});boot();
 })();</script></body></html>
