@@ -4131,10 +4131,7 @@ function first(){var cs=document.querySelectorAll('.pf-car>.pf-clone');for(var i
 function apply(){var c=first();document.querySelectorAll('.hm-go[data-ol]').forEach(function(g){if(!c||!c.contains(g)||!pending()){g.textContent=g.getAttribute('data-ol');g.removeAttribute('data-ol');g.removeAttribute('data-ci')}});
  if(!c||!pending())return;var g=c.querySelector('.hm-go');if(!g||g.getAttribute('data-ci'))return;var o=g.textContent;if(!o||/check-?in/i.test(o))return;
  g.setAttribute('data-ol',o);g.setAttribute('data-ci','1');g.textContent=/[Ͱ-Ͽ]/.test(o)?'Επιβεβαίωση Check-In':'Confirm Check-In'}
-var busy=0;
-function nav(i){var b=document.querySelectorAll('.hm-nav button')[i];if(b)b.click()}
-function go(){if(busy)return;busy=1;var cv=document.createElement('div');cv.className='pf-cicov';document.body.appendChild(cv);requestAnimationFrame(function(){cv.style.opacity='1'});
- var n=0;nav(1);var t=setInterval(function(){n++;var b=document.querySelector('[data-testid="btn-checkin"]');if(b){clearInterval(t);b.click();setTimeout(function(){nav(0);setTimeout(function(){cv.style.opacity='0';setTimeout(function(){cv.remove();busy=0;apply()},220)},350)},250)}else if(n>40){clearInterval(t);nav(0);setTimeout(function(){cv.remove();busy=0},300)}},100)}
+function go(){var k='ecrew-att-'+new Date().getDate(),v={};try{v=JSON.parse(localStorage.getItem(k)||'{}')||{}}catch(e){}if(!v.ci)v.ci=Date.now();try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}apply()}
 document.addEventListener('click',function(e){var g=e.target.closest&&e.target.closest('.hm-go[data-ci]');if(!g)return;e.preventDefault();e.stopImmediatePropagation();go()},true);
 var q=0;function sch(){if(q)return;q=1;requestAnimationFrame(function(){q=0;apply()})}
 new MutationObserver(sch).observe(document.body,{childList:true,subtree:true});setInterval(apply,3000);sch();
