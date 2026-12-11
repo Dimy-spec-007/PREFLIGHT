@@ -4263,6 +4263,11 @@ function boot(){if(booted)return;if(!document.querySelector('.hs-m.hm'))return;b
  var tm=setTimeout(end,9000);
  waitFor(function(){return window.__pfOpsGo&&document.querySelector('.pf-tcw')},3000,function(ok){if(!ok){clearTimeout(tm);end();return}fetchAll(function(){clearTimeout(tm);end()})})}
 new MutationObserver(boot).observe(document.body,{childList:true,subtree:true});boot();
+function sigNow(){try{var st=JSON.parse(localStorage.getItem('aegean-ecrew-state-v1'));return (st.roster||[]).filter(function(d){return d.type==='WORK'&&d.duty}).map(function(d){return d.date+':'+(d.duty.flights||[]).map(function(f){return f.route}).join(',')}).join('|')}catch(e){return ''}}
+setInterval(function(){var sg=sigNow(),pv=null;try{pv=localStorage.getItem('pfsg')}catch(e){}
+ if(pv===null){try{localStorage.setItem('pfsg',sg)}catch(e){}return}
+ if(pv===sg||busy||!booted)return;
+ try{localStorage.setItem('pfsg',sg);localStorage.removeItem(KEY)}catch(e){}booted=false;boot()},800);
 var lastK=null;setInterval(function(){if(busy||!booted)return;var fd=window.__pfFD,raw=null;try{raw=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(fd==null)return;var bad=!raw||raw.d!==today()||(raw.fd!=null&&raw.fd!==fd),k=today()+'|'+fd;if(!bad||k===lastK)return;lastK=k;try{localStorage.removeItem(KEY)}catch(e){}booted=false;boot()},4000);
 })();</script><script id="pf-checkin-js">(function(){
 if(!/Mobi|iPhone|Android/i.test(navigator.userAgent)&&innerWidth>900)return;
