@@ -413,7 +413,22 @@ html.pf-ob2.pf-ind [data-testid=acct-submit]::before{content:attr(data-t);font:6
 html.pf-ob2.pf-ind [data-testid=acct-submit] span{display:none!important}
 html.pf-ob2.pf-ind .crew-login-content:not(.pfn-ok) [data-testid=acct-submit]{opacity:.35;pointer-events:none}
 }</style><style id="pf-first">@media(max-width:900px){
-html.pfx-boot,html.pfx-boot body{background:#000!important}html.pfx-boot body>*{visibility:hidden!important}html.pfx-boot.pfx-hello::after{display:none!important}
+html.pfx-boot,html.pfx-boot body{background:#000!important}html.pfx-boot body>*{visibility:hidden!important}/* staged reveal of Home after the first flight is added */
+@keyframes pfrvh{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes pfrvu{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes pfrvr{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:none}}
+html.pfrv .pf-car{animation:pfrvh 1s cubic-bezier(.2,.8,.2,1) .35s both}
+html.pfrv .pf-car [data-cip]{animation:pfrvr .8s cubic-bezier(.2,.8,.2,1) 1s both}
+html.pfrv .pf-oh{animation:pfrvu .7s ease-out 1.7s both}
+html.pfrv .pf-row>.pf-t:nth-child(1){animation:pfrvu .7s ease-out 2.0s both}
+html.pfrv .pf-row>.pf-t:nth-child(2){animation:pfrvu .7s ease-out 2.3s both}
+html.pfrv .pf-row>.pf-t:nth-child(3){animation:pfrvu .7s ease-out 2.6s both}
+html.pfrv .pf-row>.pf-t:nth-child(4){animation:pfrvu .7s ease-out 2.9s both}
+html.pfrv-h .pf-car,html.pfrv-h .pf-oh,html.pfrv-h .pf-row>.pf-t{opacity:0!important}
+html.pfrv-h [data-testid=hm-tab-brief]{opacity:0!important;transform:translateX(-72px) scale(.5)!important}
+html.pfrv [data-testid=hm-tab-brief]{transition-delay:3.7s,3.7s!important}
+@media(prefers-reduced-motion:reduce){html.pfrv .pf-car,html.pfrv .pf-car [data-cip],html.pfrv .pf-oh,html.pfrv .pf-row>.pf-t{animation:none!important}html.pfrv [data-testid=hm-tab-brief]{transition-delay:0s!important}}
+html.pfx-boot.pfx-hello::after{display:none!important}
 #pfx-hello{position:fixed;left:0;right:0;top:0;bottom:0;z-index:2147483000;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;font-family:Inter,system-ui,sans-serif;transition:opacity .45s}
 #pfx-hello.out{opacity:0}
 #pfx-hello h1{font:700 34px/41px Inter,system-ui,sans-serif;margin:24px 0 10px;opacity:0;animation:pfxfd .8s 1.5s forwards}
@@ -4569,8 +4584,14 @@ function openSheet(){if(sheet)return;var T=L(),EL=T===TX.el,bk=document.createEl
  mo.onclick=function(){suggest()};
  go.onclick=function(){if(sel<0||go.classList.contains('off')){ls.animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}],{duration:220});return}
   var stI=q('[data-testid=ip-start]');if(stI&&/^\d\d:\d\d$/.test(tm.value))setVal(stI,tm.value,'input');
-  setTimeout(function(){var res=q('[data-testid=ip-results]'),row=res&&res.children[sel],btn=row&&row.querySelector('[data-testid=ip-plan]');if(!btn)return;setMode('mine');btn.click();setTimeout(function(){close();goTab('home')},500)},120)}
+  setTimeout(function(){var res=q('[data-testid=ip-results]'),row=res&&res.children[sel],btn=row&&row.querySelector('[data-testid=ip-plan]');if(!btn)return;setMode('mine');startReveal();btn.click();setTimeout(function(){close();goTab('home')},500)},120)}
 }
+var rvMut=0,rvObs=null;
+function startReveal(){root.classList.add('pfrv-h');var t0=Date.now();rvMut=Date.now();
+ if(rvObs)rvObs.disconnect();rvObs=new MutationObserver(function(){rvMut=Date.now()});rvObs.observe(document.getElementById('root')||document.body,{childList:true,subtree:true});
+ (function poll(){var car=q('.pf-car'),ok=false;if(car){var r=car.getBoundingClientRect(),nt=document.querySelectorAll('.pf-row>.pf-t').length;ok=r.height>50&&nt>=3&&Date.now()-rvMut>900}
+  if(ok||Date.now()-t0>9000){rvObs&&rvObs.disconnect();rvObs=null;root.classList.remove('pfrv-h');root.classList.add('pfrv');setTimeout(function(){root.classList.remove('pfrv')},6500);return}
+  setTimeout(poll,150)})()}
 function plus(){var b=document.createElement('button');b.type='button';b.className='pfx-plus';b.setAttribute('aria-label','New flight');b.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';b.onclick=openSheet;return b}
 function unboot(){var t0=0;try{t0=+sessionStorage.getItem('pfboot')||0}catch(e){}var w=(t0>1000&&document.getElementById('pfx-hello'))?Math.max(0,4000-(Date.now()-t0)):0;setTimeout(function(){var h=document.getElementById('pfx-hello');root.classList.remove('pfx-boot');if(h){h.classList.add('out');setTimeout(function(){h.remove();root.classList.remove('pfx-hello')},520)}try{sessionStorage.removeItem('pfboot');sessionStorage.removeItem('pfhello');sessionStorage.removeItem('pfhellol')}catch(e){}},w)}
 if(root.classList.contains('pfx-boot'))setTimeout(unboot,9000);
