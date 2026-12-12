@@ -4746,7 +4746,8 @@ document.addEventListener('touchend',function(e){if(!own())return;var cal=e.targ
 var SK='aegean-ecrew-state-v1';
 function ST(){try{return JSON.parse(localStorage.getItem(SK))}catch(e){return null}}
 function selDay(){var c=document.querySelector('.crew-calendar-day.selected');if(!c)return 0;var d=c.querySelector('.crew-calendar-date');return parseInt((d||c).textContent,10)||0}
-function hasFl(){var s=ST(),d=selDay();return !!(s&&s.roster&&d&&s.roster[d-1]&&s.roster[d-1].type!=='OFF')}
+function RO(s){try{var m=s&&s.imp&&s.imp[window.__PF.key];if(m&&m.roster&&m.roster.length)return m.roster}catch(e){}return s&&s.roster}
+function hasFl(){var s=ST(),d=selDay(),r=RO(s);return !!(r&&d&&r[d-1]&&r[d-1].type!=='OFF')}
 function imp(n,k,v){n.style.setProperty(k,v,'important')}
 var DT={en:{b:'Delete Flight',t:'Delete flight ',m:'The return flight is deleted too. Other flights are not affected.',c:'Cancel',ok:'Flight deleted',u:'Undo'},el:{b:'Διαγραφή πτήσης',t:'Διαγραφή πτήσης ',m:'Διαγράφεται και η επιστροφή. Οι υπόλοιπες πτήσεις δεν επηρεάζονται.',c:'Άκυρο',ok:'Η πτήση διαγράφηκε',u:'Ανάιρεση'}};
 function D(){return EL()?DT.el:DT.en}
@@ -4765,14 +4766,14 @@ function confirmDel(){if(document.getElementById('pfx-del'))return;var d=D(),a=d
  var del=bt(d.b,'#ff453a',400),cn=bt(d.c,'#fbba22',600);imp(cn,'margin-top','8px');imp(cn,'border-radius','16px');
  g.appendChild(m);g.appendChild(del);w.appendChild(g);w.appendChild(cn);o.appendChild(w);document.body.appendChild(o);
  cn.onclick=function(){o.remove()};o.addEventListener('click',function(e){if(e.target===o)o.remove()});del.onclick=doDel}
-function doDel(){var s=ST(),day=selDay();if(!s||!s.roster||!day)return;var prev=JSON.stringify(s),pm=null;try{pm=localStorage.getItem('pfmode')}catch(e){}
- s.roster[day-1]={date:day,type:'OFF'};var left=s.roster.some(function(x){return x&&x.type!=='OFF'});
+function doDel(){var s=ST(),day=selDay();if(!s||!(s.roster||RO(s))||!day)return;var prev=JSON.stringify(s),pm=null;try{pm=localStorage.getItem('pfmode')}catch(e){}
+ s.roster[day-1]={date:day,type:'OFF'};var ir=s.imp&&s.imp[window.__PF.key]&&s.imp[window.__PF.key].roster;if(ir&&ir[day-1])ir[day-1]={date:day,type:'OFF'};var any=function(r){return r&&r.some(function(x){return x&&x.type!=='OFF'})};var left=any(s.roster)||any(ir);
  try{localStorage.setItem(SK,JSON.stringify(s));localStorage.setItem('pfmode',left?'mine':'empty');sessionStorage.setItem('pfdel',JSON.stringify({s:prev,m:pm}))}catch(e){return}
  location.reload()}
 var curRoute='';
 function fmtT(m){m=((m%1440)+1440)%1440;return (m<600?'0':'')+Math.floor(m/60)+':'+(m%60<10?'0':'')+(m%60)}
 function closeDay(fast){var o=document.getElementById('pfx-day');if(!o)return;var w=o.firstChild;if(fast){o.remove();return}o.style.setProperty('background','rgba(0,0,0,0)','important');w.style.setProperty('transform','translateY(100%)','important');setTimeout(function(){o.remove()},260)}
-function openDay(day){closeDay(true);var s=ST(),e=s&&s.roster&&s.roster[day-1];if(!e||e.type==='OFF'||!e.duty||!e.duty.flights||!e.duty.flights.length)return false;
+function openDay(day){closeDay(true);var s=ST(),rr0=RO(s),e=rr0&&rr0[day-1];if(!e||e.type==='OFF'||!e.duty||!e.duty.flights||!e.duty.flights.length)return false;
  var f=e.duty.flights,f1=f[0],f2=f[1],el=EL(),rt=(f1.route||'').split('-');curRoute=rt[0]+' → '+rt[1];
  var ds='';try{ds=new Date(Date.UTC(__PF.y,__PF.m,day)).toLocaleDateString(el?'el-GR':'en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'}).replace(/,/g,'')}catch(x){}
  var sub=ds+' · '+f.length+(el?' σκέλη':(f.length===1?' sector':' sectors'));
@@ -4795,7 +4796,7 @@ document.addEventListener('click',function(e){if(!own()||window.innerWidth>900)r
 function todayKey(){try{return new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Athens'})}catch(e){return ''}}
 function upnext(){var main=document.querySelector('main.crew-main'),grid=main&&main.querySelector('.ri-grid');if(!grid)return;var el=EL(),s=ST(),items=[],tk=todayKey(),td=0;
  if(tk&&tk.slice(0,7)===__PF.key)td=parseInt(tk.slice(8,10),10)||0;
- if(s&&s.roster&&td){s.roster.forEach(function(e,i){var d=i+1;if(d<td||!e||e.type==='OFF'||!e.duty||!e.duty.flights||!e.duty.flights.length)return;var f=e.duty.flights,rt=(f[0].route||'').split('-');if(items.length<3)items.push({d:d,wd:new Date(Date.UTC(__PF.y,__PF.m,d)).toLocaleDateString(el?'el-GR':'en-GB',{weekday:'short',timeZone:'UTC'}).replace(/[.,]/g,'').toUpperCase(),r:rt[0]+' → '+rt[1],n:f.length,a:fmtT(f[0].std),b:fmtT(f[f.length-1].sta),k:d-td})})}
+ var rr=RO(s);if(rr&&td){rr.forEach(function(e,i){var d=i+1;if(d<td||!e||e.type==='OFF'||!e.duty||!e.duty.flights||!e.duty.flights.length)return;var f=e.duty.flights,rt=(f[0].route||'').split('-');if(items.length<3)items.push({d:d,wd:new Date(Date.UTC(__PF.y,__PF.m,d)).toLocaleDateString(el?'el-GR':'en-GB',{weekday:'short',timeZone:'UTC'}).replace(/[.,]/g,'').toUpperCase(),r:rt[0]+' → '+rt[1],n:f.length,a:fmtT(f[0].std),b:fmtT(f[f.length-1].sta),k:d-td})})}
  var sig=JSON.stringify(items)+el,box=document.getElementById('pfx-up');
  if(box&&box.getAttribute('data-sig')===sig&&box.previousElementSibling===grid)return;
  if(!box){box=document.createElement('div');box.id='pfx-up'}
