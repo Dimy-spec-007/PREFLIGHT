@@ -4559,6 +4559,7 @@ function setVal(el,v,ev){var pr=el.tagName==='SELECT'?HTMLSelectElement.prototyp
 function q(sel){return document.querySelector(sel)}
 function waitFor(fn,ms,cb){var t0=Date.now();(function f(){var r=fn();if(r)return cb(r);if(Date.now()-t0>ms)return cb(null);setTimeout(f,120)})()}
 function goTab(n){var b=q('[data-testid=hm-tab-'+n+']');if(!b){var bs=[].slice.call(document.querySelectorAll('.hm-nav button'));b=bs.find(function(x){return new RegExp(n,'i').test(x.textContent)})}if(b)b.click()}
+window.__pfOpenSheet=function(){openSheet()};
 function openSheet(){if(sheet)return;var T=L(),EL=T===TX.el,bk=document.createElement('div'),sh=document.createElement('div');bk.className='pfx-bk';sh.className='pfx-sh';
  var ac='A320neo',sel=-1,opts=[],q0='',city=EL?{LGAV:'Αθήνα'}:{LGAV:'Athens'};
  sh.innerHTML='<div class="pfx-gb"></div><div class="pfx-h"><button class="cn">'+T.c+'</button><b>'+T.t+'</b><button class="go off">'+T.a+'</button></div><div class="pfx-sb"></div><div class="pfx-b"><div class="pfx-se"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input class="sq" style="background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important" type="text" placeholder="'+(EL?'Προς: πόλη ή αεροδρόμιο':'To: city or airport')+'" autocomplete="off" autocapitalize="off" spellcheck="false"></div><div class="pfx-gt">'+(EL?'Προτάσεις':'Suggestions')+'</div><div class="pfx-g ls"><div class="pfx-ld">'+T.ld+'</div></div><button class="pfx-mo" style="display:none">'+T.mo+'</button><div class="pfx-gt">'+(EL?'Λεπτομέρειες':'Details')+'</div><div class="pfx-g"><div class="pfx-r bs" role="button" tabindex="0"><span>'+(EL?'Από':'From')+'</span><span class="dv"><b class="bv"></b><svg class="chv" width="8" height="13" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1.5 1.5l5 5-5 5"/></svg></span></div><div class="pfx-ex bx"><div class="pfx-al"></div></div><div class="pfx-r dt" role="button" tabindex="0"><span class="dl"></span><span class="dv"><b class="tv">10:00</b><svg class="chv" width="8" height="13" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1.5 1.5l5 5-5 5"/></svg></span></div><div class="pfx-ex"><div class="pfx-r"><span>'+T.d+' <small style="color:#8197b0">· '+T.lt+'</small></span><input type="time" class="tm" value="10:00"></div><div class="pfx-r"><span>'+T.ac+'</span><div class="pfx-sg"><button data-a="A320neo" class="on">A320neo</button><button data-a="A321neo">A321neo</button></div></div></div></div><div class="pfx-ft">'+T.ft+'</div></div>';
@@ -4637,4 +4638,27 @@ function tick(){raf=0;pending();var m=mode(),hm=q('[data-testid=home-m]');if(!hm
 function sched(){if(!raf)raf=requestAnimationFrame(tick)}
 new MutationObserver(sched).observe(document.getElementById('root')||document.body,{childList:true,subtree:true});
 setInterval(pending,150);sched();
-})();</script></body></html>
+})();</script><style id="pf-roster-css">
+@media (max-width:900px){
+html.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo [data-testid=indep-planner]{display:none!important}
+html.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo .crew-calendar-day .rc-badge.DO,html.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo .crew-calendar-day .rc-badge.RDO{display:none!important}
+html.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo .crew-calendar-day .rc-badge.FLT{background:#fbba22!important}
+html.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo .crew-calendar-day.rc-rest .rc-st{display:none!important}
+html.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo [data-pfhide]{display:none!important}
+html.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo .rsx-rt{min-width:0!important;flex:1 1 auto!important}
+html.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo .rsx-rt b{font-size:28px!important;white-space:nowrap!important}
+}
+</style><script id="pf-roster-js">(function(){
+var EL=function(){var h=document.querySelector('[data-testid=home-m] .hm-lt,.rsx-rh');return /[\u0370-\u03ff]/.test(h?h.textContent:'')};
+function own(){if(window.innerWidth>900)return false;try{var m=localStorage.getItem('pfmode');return m==='empty'||m==='mine'}catch(e){return false}}
+var T={en:{d:'Build me a day',w:'Build me a week'},el:{d:'Φτιάξε μου μια μέρα',w:'Φτιάξε μου μια εβδομάδα'}};
+function setVal(el,v){var pr=el.tagName==='SELECT'?HTMLSelectElement.prototype:HTMLInputElement.prototype;var d=Object.getOwnPropertyDescriptor(pr,'value');d.set.call(el,v);el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}))}
+function run(id){var pl=document.querySelector('[data-testid=indep-planner]');if(!pl)return;var dep=pl.querySelector('[data-testid=ip-dep]');try{var b=localStorage.getItem('pfbase');if(b&&dep&&dep.value!==b)setVal(dep,b)}catch(e){}
+ var btn=pl.querySelector('[data-testid='+id+']');if(btn)setTimeout(function(){btn.click()},60);
+ var mk=document.querySelector('.rsx-rmk');if(mk)mk.click()}
+function menu(){var m=document.querySelector('.rsx-rmn');if(!m||m.querySelector('[data-pfb]'))return;var L=EL()?T.el:T.en,f=m.firstChild;[['ip-gen-day',L.d],['ip-gen-week',L.w]].forEach(function(x){var b=document.createElement('button');b.setAttribute('data-pfb',x[0]);b.textContent=x[1];b.onclick=function(e){e.preventDefault();e.stopPropagation();run(x[0])};m.insertBefore(b,f)});var hr=document.createElement('i');m.insertBefore(hr,f);[].forEach.call(m.querySelectorAll('button:not([data-pfb])'),function(b){if(/^(Setup \/ Import|\u03A1\u03CD\u03B8\u03BC\u03B9\u03C3\u03B7)/.test(b.textContent.trim()))b.style.display='none'})}
+function tick(){var on=own();document.documentElement.classList.toggle('pfo',on);if(!on)return;
+ menu();
+ var a=document.querySelector('[data-testid=day-inspector]');if(a){[].forEach.call(a.querySelectorAll('.ri-sec'),function(sec){var t=sec.querySelector('.ri-t');var h=t&&/^(CREW|ΠΛΗΡΩΜΑ)$/i.test(t.textContent.trim());if(h)sec.setAttribute('data-pfhide','1');else sec.removeAttribute('data-pfhide')})}}
+document.addEventListener('click',function(e){if(!own())return;var b=e.target.closest&&e.target.closest('button[aria-label="New monthly roster"]');if(!b)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();if(window.__pfOpenSheet)window.__pfOpenSheet()},true);
+setInterval(tick,400);tick();new MutationObserver(function(){if(own())menu()}).observe(document.body,{childList:true})})()</script></body></html>
