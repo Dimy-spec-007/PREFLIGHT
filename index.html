@@ -4809,7 +4809,7 @@ function upnext(){var main=document.querySelector('main.crew-main'),grid=main&&m
   var rg=tx(it.k===0?(el?'σήμερα':'today'):it.k===1?(el?'αύριο':'tomorrow'):(el?'σε '+it.k+' ημέρες':'in '+it.k+' days'),13,400,'#8e8e93');imp(rg,'margin-left','auto');
   r.appendChild(dt);r.appendChild(m);r.appendChild(rg);r.onclick=function(){goDay(it.d)};box.appendChild(r)});
  var ad=card();imp(ad,'justify-content','center');imp(ad,'cursor','pointer');ad.appendChild(tx('+ '+(el?'Πρόσθεση πτήσης':'Add flight'),16,600,'#fbba22'));ad.onclick=function(){if(window.__pfOpenSheet)window.__pfOpenSheet()};box.appendChild(ad)}
-function goDay(d){var run=function(){var c=[].slice.call(document.querySelectorAll('.crew-calendar-day')).filter(function(x){var t=x.querySelector('.crew-calendar-date');return t&&parseInt(t.textContent,10)===d})[0];if(c){window.__pfGo=true;c.click();setTimeout(function(){window.__pfGo=false},300)}};var tb=document.querySelector('.pfx-today');if(tb){tb.click();setTimeout(run,450)}else run()}
+function goDay(d){var run=function(){var c=[].slice.call(document.querySelectorAll('.crew-calendar-day')).filter(function(x){var t=x.querySelector('.crew-calendar-date');return t&&parseInt(t.textContent,10)===d})[0];if(c)c.click();document.documentElement.classList.remove('pf-ins');openDay(d)};var tb=document.querySelector('.pfx-today');if(tb){tb.click();setTimeout(run,200)}else run()}
 var tShown=false;
 function toast(){if(tShown)return;var raw=null;try{raw=sessionStorage.getItem('pfdel')}catch(e){}if(!raw)return;if(!document.querySelector('[data-testid=home-m],.hm-nav'))return;tShown=true;try{sessionStorage.removeItem('pfdel')}catch(e){}
  var prev=null;try{prev=JSON.parse(raw)}catch(e){}var d=D(),o=document.createElement('div');o.id='pfx-dtoast';
