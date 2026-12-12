@@ -4734,9 +4734,43 @@ function polish(){var el=EL();
   [].forEach.call(a.querySelectorAll('.ri-tm'),function(v){[].slice.call(v.childNodes).forEach(function(n){if(n.nodeType===3&&n.nodeValue)n.nodeValue=''})});
   var ld=a.querySelector('.ri-load');if(ld&&!/Brief$/.test(txt(ld))&&!/\u0386\u03BD\u03BF\u03B9\u03B3\u03BC\u03B1/.test(txt(ld)))ld.textContent=el?'\u0386\u03BD\u03BF\u03B9\u03B3\u03BC\u03B1 Flight Brief':'Open Flight Brief'}}
 function tick(){var on=own();document.documentElement.classList.toggle('pfo',on);if(!on)return;
- menu();polish();
+ menu();polish();try{delBtn();toast()}catch(e){}
  var a=document.querySelector('[data-testid=day-inspector]');if(a){[].forEach.call(a.querySelectorAll('.ri-sec'),function(sec){var t=sec.querySelector('.ri-t');var h=t&&/^(CREW|ΠΛΗΡΩΜΑ)$/i.test(t.textContent.trim());if(h)sec.setAttribute('data-pfhide','1');else sec.removeAttribute('data-pfhide')})}}
 document.addEventListener('click',function(e){if(!own())return;var b=e.target.closest&&e.target.closest('button[aria-label="New monthly roster"]');if(!b)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();if(window.__pfOpenSheet)window.__pfOpenSheet()},true);
 var sx=0,sy=0;document.addEventListener('touchstart',function(e){var t=e.touches[0];sx=t.clientX;sy=t.clientY},{passive:true});
 document.addEventListener('touchend',function(e){if(!own())return;var cal=e.target.closest&&e.target.closest('.roster-cal');if(!cal)return;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)<60||Math.abs(dx)<2*Math.abs(dy))return;var b=document.querySelector('button[aria-label="'+(dx<0?'Next month':'Previous month')+'"]');if(b&&!b.disabled)b.click()},{passive:true});
+var SK='aegean-ecrew-state-v1';
+function ST(){try{return JSON.parse(localStorage.getItem(SK))}catch(e){return null}}
+function selDay(){var c=document.querySelector('.crew-calendar-day.selected');if(!c)return 0;var d=c.querySelector('.crew-calendar-date');return parseInt((d||c).textContent,10)||0}
+function hasFl(){var s=ST(),d=selDay();return !!(s&&s.roster&&d&&s.roster[d-1]&&s.roster[d-1].type!=='OFF')}
+function imp(n,k,v){n.style.setProperty(k,v,'important')}
+var DT={en:{b:'Delete Flight',t:'Delete flight ',m:'The return flight is deleted too. Other flights are not affected.',c:'Cancel',ok:'Flight deleted',u:'Undo'},el:{b:'Διαγραφή πτήσης',t:'Διαγραφή πτήσης ',m:'Διαγράφεται και η επιστροφή. Οι υπόλοιπες πτήσεις δεν επηρεάζονται.',c:'Άκυρο',ok:'Η πτήση διαγράφηκε',u:'Ανάιρεση'}};
+function D(){return EL()?DT.el:DT.en}
+function delBtn(){var a=document.querySelector('[data-testid=day-inspector]'),ld=a&&a.querySelector('.ri-load'),b=a&&a.querySelector('[data-pfdel]');
+ if(!ld||!hasFl()){if(b)b.remove();return}
+ if(!b){b=document.createElement('button');b.type='button';b.setAttribute('data-pfdel','1');b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();confirmDel()});ld.insertAdjacentElement('afterend',b)}
+ if(b.textContent!==D().b)b.textContent=D().b;
+ imp(b,'display','block');imp(b,'width','100%');imp(b,'margin','10px 0 0');imp(b,'padding','13px');imp(b,'border','0');imp(b,'border-radius','24px');imp(b,'background','#2c2c2e');imp(b,'color','#ff453a');imp(b,'-webkit-text-fill-color','#ff453a');imp(b,'font','600 16px Inter,system-ui,sans-serif')}
+function confirmDel(){if(document.getElementById('pfx-del'))return;var d=D(),a=document.querySelector('[data-testid=day-inspector] .ri-s'),route=a?a.textContent.split('\u2192').slice(0,2).join('\u2192').replace(/\s+/g,' ').trim():'';
+ var o=document.createElement('div');o.id='pfx-del';imp(o,'position','fixed');imp(o,'left','0');imp(o,'right','0');imp(o,'top','0');imp(o,'bottom','0');imp(o,'z-index','2147483300');imp(o,'background','rgba(0,0,0,.5)');
+ var w=document.createElement('div');imp(w,'position','absolute');imp(w,'left','10px');imp(w,'right','10px');imp(w,'bottom','calc(env(safe-area-inset-bottom,0px) + 14px)');
+ var g=document.createElement('div');imp(g,'background','#2c2c2e');imp(g,'border-radius','16px');imp(g,'overflow','hidden');imp(g,'text-align','center');
+ var m=document.createElement('div');imp(m,'padding','14px 16px');imp(m,'font','13px/1.35 Inter,system-ui,sans-serif');imp(m,'color','#8e8e93');imp(m,'border-bottom','1px solid #3a3a3c');
+ var mb=document.createElement('b');mb.textContent=d.t+route+'?';imp(mb,'display','block');imp(mb,'font','600 14px Inter,system-ui,sans-serif');imp(mb,'color','#fff');imp(mb,'margin-bottom','3px');m.appendChild(mb);m.appendChild(document.createTextNode(d.m));
+ function bt(txt,col,wt){var x=document.createElement('button');x.type='button';x.textContent=txt;imp(x,'display','block');imp(x,'width','100%');imp(x,'padding','16px');imp(x,'border','0');imp(x,'background','#2c2c2e');imp(x,'color',col);imp(x,'-webkit-text-fill-color',col);imp(x,'font',wt+' 18px Inter,system-ui,sans-serif');return x}
+ var del=bt(d.b,'#ff453a',400),cn=bt(d.c,'#fbba22',600);imp(cn,'margin-top','8px');imp(cn,'border-radius','16px');
+ g.appendChild(m);g.appendChild(del);w.appendChild(g);w.appendChild(cn);o.appendChild(w);document.body.appendChild(o);
+ cn.onclick=function(){o.remove()};o.addEventListener('click',function(e){if(e.target===o)o.remove()});del.onclick=doDel}
+function doDel(){var s=ST(),day=selDay();if(!s||!s.roster||!day)return;var prev=JSON.stringify(s),pm=null;try{pm=localStorage.getItem('pfmode')}catch(e){}
+ s.roster[day-1]={date:day,type:'OFF'};var left=s.roster.some(function(x){return x&&x.type!=='OFF'});
+ try{localStorage.setItem(SK,JSON.stringify(s));localStorage.setItem('pfmode',left?'mine':'empty');sessionStorage.setItem('pfdel',JSON.stringify({s:prev,m:pm}))}catch(e){return}
+ location.reload()}
+var tShown=false;
+function toast(){if(tShown)return;var raw=null;try{raw=sessionStorage.getItem('pfdel')}catch(e){}if(!raw)return;if(!document.querySelector('[data-testid=home-m],.hm-nav'))return;tShown=true;try{sessionStorage.removeItem('pfdel')}catch(e){}
+ var prev=null;try{prev=JSON.parse(raw)}catch(e){}var d=D(),o=document.createElement('div');o.id='pfx-dtoast';
+ imp(o,'position','fixed');imp(o,'left','24px');imp(o,'right','24px');imp(o,'top','calc(env(safe-area-inset-top,0px) + 12px)');imp(o,'z-index','2147483300');imp(o,'background','#2c2c2e');imp(o,'color','#fff');imp(o,'border-radius','18px');imp(o,'padding','13px 16px');imp(o,'display','flex');imp(o,'justify-content','space-between');imp(o,'align-items','center');imp(o,'font','500 15px Inter,system-ui,sans-serif');imp(o,'transition','opacity .25s');
+ var tx=document.createElement('span');tx.textContent=d.ok;var u=document.createElement('button');u.type='button';u.textContent=d.u;imp(u,'border','0');imp(u,'background','transparent');imp(u,'color','#fbba22');imp(u,'-webkit-text-fill-color','#fbba22');imp(u,'font','700 15px Inter,system-ui,sans-serif');imp(u,'padding','0 0 0 16px');
+ o.appendChild(tx);o.appendChild(u);document.body.appendChild(o);
+ u.onclick=function(){if(!prev)return;try{localStorage.setItem(SK,prev.s);prev.m?localStorage.setItem('pfmode',prev.m):localStorage.removeItem('pfmode')}catch(e){}location.reload()};
+ setTimeout(function(){o.style.setProperty('opacity','0','important');setTimeout(function(){o.remove()},260)},1500)}
 setInterval(tick,400);tick();new MutationObserver(function(){if(own())menu()}).observe(document.body,{childList:true})})()</script></body></html>
