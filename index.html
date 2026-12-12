@@ -4755,6 +4755,11 @@ var SK='aegean-ecrew-state-v1';
 function ST(){try{return JSON.parse(localStorage.getItem(SK))}catch(e){return null}}
 function selDay(){var c=document.querySelector('.crew-calendar-day.selected');if(!c)return 0;var d=c.querySelector('.crew-calendar-date');return parseInt((d||c).textContent,10)||0}
 function RO(s){try{var m=s&&s.imp&&s.imp[window.__PF.key];if(m&&m.roster&&m.roster.length)return m.roster}catch(e){}return s&&s.roster}
+function syncImp(){if(!own())return;var s=ST(),k=window.__PF&&window.__PF.key,m=s&&s.imp&&s.imp[k],r=m&&m.roster,o=s&&s.roster;if(!r||!o)return;var bad=0;
+ o.forEach(function(e,i){if(!e||e.type==='OFF'||!e.duty||!r[i])return;if(JSON.stringify(r[i].duty)!==JSON.stringify(e.duty)||r[i].type!==e.type){r[i]=JSON.parse(JSON.stringify(e));bad=1}});
+ if(!bad)return;var n=0;try{n=+sessionStorage.getItem('pfsync')||0}catch(x){}if(n>2)return;
+ try{sessionStorage.setItem('pfsync',String(n+1));localStorage.setItem(SK,JSON.stringify(s))}catch(x){return}location.reload()}
+setInterval(syncImp,1500);
 function hasFl(){var s=ST(),d=selDay(),r=RO(s);return !!(r&&d&&r[d-1]&&r[d-1].type!=='OFF')}
 function imp(n,k,v){n.style.setProperty(k,v,'important')}
 var DT={en:{b:'Delete Flight',t:'Delete flight ',m:'The return flight is deleted too. Other flights are not affected.',c:'Cancel',ok:'Flight deleted',u:'Undo'},el:{b:'Διαγραφή πτήσης',t:'Διαγραφή πτήσης ',m:'Διαγράφεται και η επιστροφή. Οι υπόλοιπες πτήσεις δεν επηρεάζονται.',c:'Άκυρο',ok:'Η πτήση διαγράφηκε',u:'Ανάιρεση'}};
