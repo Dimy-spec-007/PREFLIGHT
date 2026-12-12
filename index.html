@@ -4711,6 +4711,8 @@ html.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo .pfx-today{backgrou
 }
 
 @media(max-width:900px){html.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo:not(.pf-ins) aside.ri-aside{display:none!important}}
+
+@media(max-width:900px){html.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo.pfo [data-testid=roster-map]{display:none!important}}
 </style><script id="pf-roster-js">(function(){
 var EL=function(){var h=document.querySelector('[data-testid=home-m] .hm-lt,.rsx-rh');return /[\u0370-\u03ff]/.test(h?h.textContent:'')};
 function own(){if(window.innerWidth>900)return false;try{var m=localStorage.getItem('pfmode');return m==='empty'||m==='mine'}catch(e){return false}}
@@ -4736,7 +4738,7 @@ function polish(){var el=EL();
   [].forEach.call(a.querySelectorAll('.ri-tm'),function(v){[].slice.call(v.childNodes).forEach(function(n){if(n.nodeType===3&&n.nodeValue)n.nodeValue=''})});
   var ld=a.querySelector('.ri-load');if(ld&&!/Brief$/.test(txt(ld))&&!/\u0386\u03BD\u03BF\u03B9\u03B3\u03BC\u03B1/.test(txt(ld)))ld.textContent=el?'\u0386\u03BD\u03BF\u03B9\u03B3\u03BC\u03B1 Flight Brief':'Open Flight Brief'}}
 function tick(){var on=own();document.documentElement.classList.toggle('pfo',on);if(!on)return;
- menu();polish();try{toast()}catch(e){}
+ menu();polish();try{toast();upnext()}catch(e){}
  var a=document.querySelector('[data-testid=day-inspector]');if(a){[].forEach.call(a.querySelectorAll('.ri-sec'),function(sec){var t=sec.querySelector('.ri-t');var h=t&&/^(CREW|ΠΛΗΡΩΜΑ)$/i.test(t.textContent.trim());if(h)sec.setAttribute('data-pfhide','1');else sec.removeAttribute('data-pfhide')})}}
 document.addEventListener('click',function(e){if(!own())return;var b=e.target.closest&&e.target.closest('button[aria-label="New monthly roster"]');if(!b)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();if(window.__pfOpenSheet)window.__pfOpenSheet()},true);
 var sx=0,sy=0;document.addEventListener('touchstart',function(e){var t=e.touches[0];sx=t.clientX;sy=t.clientY},{passive:true});
@@ -4789,7 +4791,25 @@ function openDay(day){closeDay(true);var s=ST(),e=s&&s.roster&&s.roster[day-1];i
  ob.onclick=function(){closeDay(true);var ld=document.querySelector('.ri-load');if(ld)ld.click()};db.onclick=function(){confirmDel()};
  var y0=null,dy=0;w.addEventListener('touchstart',function(ev){y0=ev.touches[0].clientY;dy=0;imp(w,'transition','none')},{passive:true});w.addEventListener('touchmove',function(ev){if(y0===null)return;dy=Math.max(0,ev.touches[0].clientY-y0);imp(w,'transform','translateY('+dy+'px)')},{passive:true});w.addEventListener('touchend',function(){if(y0===null)return;y0=null;imp(w,'transition','transform .32s cubic-bezier(.2,.8,.2,1)');if(dy>90)closeDay();else imp(w,'transform','translateY(0)')},{passive:true});
  return true}
-document.addEventListener('click',function(e){if(!own()||window.innerWidth>900)return;var c=e.target.closest&&e.target.closest('.crew-calendar-day');if(!c)return;setTimeout(function(){var d=selDay();if(d&&hasFl()&&openDay(d))document.documentElement.classList.remove('pf-ins');else document.documentElement.classList.add('pf-ins')},90)},true);
+document.addEventListener('click',function(e){if(!own()||window.innerWidth>900)return;if(!e.isTrusted&&!window.__pfGo)return;var c=e.target.closest&&e.target.closest('.crew-calendar-day');if(!c)return;setTimeout(function(){var d=selDay();if(d&&hasFl()&&openDay(d))document.documentElement.classList.remove('pf-ins');else document.documentElement.classList.add('pf-ins')},90)},true);
+function todayKey(){try{return new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Athens'})}catch(e){return ''}}
+function upnext(){var main=document.querySelector('main.crew-main'),grid=main&&main.querySelector('.ri-grid');if(!grid)return;var el=EL(),s=ST(),items=[],tk=todayKey(),td=0;
+ if(tk&&tk.slice(0,7)===__PF.key)td=parseInt(tk.slice(8,10),10)||0;
+ if(s&&s.roster&&td){s.roster.forEach(function(e,i){var d=i+1;if(d<td||!e||e.type==='OFF'||!e.duty||!e.duty.flights||!e.duty.flights.length)return;var f=e.duty.flights,rt=(f[0].route||'').split('-');if(items.length<3)items.push({d:d,wd:new Date(Date.UTC(__PF.y,__PF.m,d)).toLocaleDateString(el?'el-GR':'en-GB',{weekday:'short',timeZone:'UTC'}).replace(/[.,]/g,'').toUpperCase(),r:rt[0]+' → '+rt[1],n:f.length,a:fmtT(f[0].std),b:fmtT(f[f.length-1].sta),k:d-td})})}
+ var sig=JSON.stringify(items)+el,box=document.getElementById('pfx-up');
+ if(box&&box.getAttribute('data-sig')===sig&&box.previousElementSibling===grid)return;
+ if(!box){box=document.createElement('div');box.id='pfx-up'}
+ if(box.previousElementSibling!==grid||box.parentNode!==main)grid.insertAdjacentElement('afterend',box);
+ box.setAttribute('data-sig',sig);box.textContent='';imp(box,'margin','18px 0 110px');imp(box,'padding','0 2px');
+ if(items.length){var h=document.createElement('div');h.textContent=el?'ΕΠΟΜΕΝΕΣ ΠΤΗΣΕΙΣ':'UP NEXT';imp(h,'font','600 13px Inter,system-ui,sans-serif');imp(h,'letter-spacing','1px');imp(h,'color','#8e8e93');imp(h,'-webkit-text-fill-color','#8e8e93');imp(h,'margin','0 0 8px');box.appendChild(h)}
+ function card(){var r=document.createElement('div');imp(r,'background','#1c1c1e');imp(r,'border-radius','16px');imp(r,'padding','12px 14px');imp(r,'margin-bottom','8px');imp(r,'display','flex');imp(r,'align-items','center');imp(r,'gap','12px');return r}
+ function tx(t,sz,w,c){var x=document.createElement('div');x.textContent=t;imp(x,'font',w+' '+sz+'px Inter,system-ui,sans-serif');imp(x,'color',c);imp(x,'-webkit-text-fill-color',c);return x}
+ items.forEach(function(it){var r=card();imp(r,'cursor','pointer');var dt=document.createElement('div');imp(dt,'width','44px');imp(dt,'text-align','center');var w=tx(it.wd,11,700,'#fbba22');var n=tx(String(it.d),22,800,'#fff');imp(n,'line-height','1.1');dt.appendChild(w);dt.appendChild(n);
+  var m=document.createElement('div');m.appendChild(tx(it.r,16,700,'#fff'));m.appendChild(tx(it.n+(el?' σκέλη':(it.n===1?' sector':' sectors'))+' · '+it.a+' – '+it.b,13,400,'#8e8e93'));
+  var rg=tx(it.k===0?(el?'σήμερα':'today'):it.k===1?(el?'αύριο':'tomorrow'):(el?'σε '+it.k+' ημέρες':'in '+it.k+' days'),13,400,'#8e8e93');imp(rg,'margin-left','auto');
+  r.appendChild(dt);r.appendChild(m);r.appendChild(rg);r.onclick=function(){goDay(it.d)};box.appendChild(r)});
+ var ad=card();imp(ad,'justify-content','center');imp(ad,'cursor','pointer');ad.appendChild(tx('+ '+(el?'Πρόσθεση πτήσης':'Add flight'),16,600,'#fbba22'));ad.onclick=function(){if(window.__pfOpenSheet)window.__pfOpenSheet()};box.appendChild(ad)}
+function goDay(d){var run=function(){var c=[].slice.call(document.querySelectorAll('.crew-calendar-day')).filter(function(x){var t=x.querySelector('.crew-calendar-date');return t&&parseInt(t.textContent,10)===d})[0];if(c){window.__pfGo=true;c.click();setTimeout(function(){window.__pfGo=false},300)}};var tb=document.querySelector('.pfx-today');if(tb){tb.click();setTimeout(run,450)}else run()}
 var tShown=false;
 function toast(){if(tShown)return;var raw=null;try{raw=sessionStorage.getItem('pfdel')}catch(e){}if(!raw)return;if(!document.querySelector('[data-testid=home-m],.hm-nav'))return;tShown=true;try{sessionStorage.removeItem('pfdel')}catch(e){}
  var prev=null;try{prev=JSON.parse(raw)}catch(e){}var d=D(),o=document.createElement('div');o.id='pfx-dtoast';
