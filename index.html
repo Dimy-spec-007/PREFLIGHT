@@ -5097,10 +5097,10 @@ function ensureRoot(){
  var pg=T('tp-page');
  if(!pg){if(root){root=null}return null}
  if(!pg.classList.contains('pfp-on'))pg.classList.add('pfp-on');
- if(!root||root.parentNode!==pg){root=document.createElement('div');root.id='pfp';pg.appendChild(root);root.addEventListener('click',onClick)}
+ if(!root||root.parentNode!==pg){lastSnap='';root=document.createElement('div');root.id='pfp';pg.appendChild(root);root.addEventListener('click',onClick)}
  return root;
 }
-function teardown(){var pg=T('tp-page');if(pg)pg.classList.remove('pfp-on');var r=document.getElementById('pfp');if(r)r.remove();root=null;if(cta){cta.remove();cta=null}closeSheet(true);closePop()}
+function teardown(){lastSnap='';state.view='in';var pg=T('tp-page');if(pg)pg.classList.remove('pfp-on');var r=document.getElementById('pfp');if(r)r.remove();root=null;if(cta){cta.remove();cta=null}closeSheet(true);closePop()}
 function tick(force){
  if(!mq.matches){if(root||cta)teardown();return}
  var r=ensureRoot();
