@@ -4441,7 +4441,7 @@ function fillCrew(P,l){title(P,'Crew','Assigned to your duty');
 function sanitize(html){var t=document.createElement('template');t.innerHTML=html;[].slice.call(t.content.querySelectorAll('script,iframe,object,embed,link,style')).forEach(function(x){x.remove()});[].slice.call(t.content.querySelectorAll('*')).forEach(function(x){[].slice.call(x.attributes).forEach(function(a){if(/^on/i.test(a.name))x.removeAttribute(a.name)})});return t.content}
 function dotsFor(car,dots,idx){var ds=[].slice.call(dots.children),q=0;car.addEventListener('scroll',function(){if(q)return;q=1;requestAnimationFrame(function(){q=0;var n=idx(car);ds.forEach(function(d,i){d.className=i===n?'on':''})})},{passive:true})}
 function fit(P,car){requestAnimationFrame(function(){requestAnimationFrame(function(){var b=P.b,z=1,i=0;car.style.zoom='';while(b.scrollHeight>b.clientHeight+1&&i<12){z=Math.max(.55,z*(b.clientHeight/b.scrollHeight)*.985);car.style.zoom=String(z);i++;if(z<=.55)break}if(z<1){var m=(-18/z)+'px',pd=(18/z)+'px';car.style.marginLeft=m;car.style.marginRight=m;if(car.classList.contains('pfc-car')){car.style.paddingLeft=pd;car.style.paddingRight=pd;car.style.scrollPaddingLeft=pd}else{[].slice.call(car.children).forEach(function(x){x.style.paddingLeft=pd;x.style.paddingRight=pd})}}})})}
-function fillFlights(P,f){title(P,'Flights today',f.length+(f.length===1?' sector':' sectors'));
+function fillFlights(P,f,tt,ss){title(P,tt||'Flights today',ss||(f.length+(f.length===1?' sector':' sectors')));
  var car=el('div','pfc-car'),dots=el('div','pfc-dots');
  f.forEach(function(html,i){var sl=el('div','pfc-slide'),w=el('div','crew-shell pf2 pfc-fw');w.appendChild(sanitize(html));sl.appendChild(w);car.appendChild(sl);var d=el('i');if(!i)d.className='on';dots.appendChild(d)});
  dotsFor(car,dots,function(c){var sl=c.children,best=0,bd2=1e9,mid=c.scrollLeft+c.clientWidth/2;for(var i=0;i<sl.length;i++){var m=sl[i].offsetLeft+sl[i].offsetWidth/2,dd=Math.abs(m-mid);if(dd<bd2){bd2=dd;best=i}}return best});
@@ -4457,6 +4457,13 @@ function open(sel,fill){if(wrap||closing)return;var t=document.querySelector(sel
  bk=el('div','pfr-bk');bk.addEventListener('click',closeAll);wrap=el('div','pfr');wrap.style.top=T+'px';wrap.setAttribute('role','dialog');wrap.setAttribute('aria-modal','true');document.body.appendChild(bk);document.body.appendChild(wrap);fill(page())}
 window.__pfCrew=function(){var l=crew();if(l){open('.pf-tiles .pf-tcw',function(P){fillCrew(P,l)});return}if(origC)origC()};
 window.__pfFlights=function(){var f=flights();if(f){open('.pf-tiles .pf-tfl',function(P){fillFlights(P,f)});return}if(origF)origF()};
+window.__pfDayPanel=function(f,tt,ss,acts){if(wrap||closing)return false;var T=Math.max(60,innerHeight-500);
+ bk=el('div','pfr-bk');bk.addEventListener('click',closeAll);wrap=el('div','pfr');wrap.style.top=T+'px';wrap.setAttribute('role','dialog');wrap.setAttribute('aria-modal','true');document.body.appendChild(bk);document.body.appendChild(wrap);
+ var P=page();fillFlights(P,f,tt,ss);
+ if(acts&&acts.length){var row=el('div');row.style.setProperty('display','flex','important');row.style.setProperty('gap','10px','important');row.style.setProperty('margin-top','12px','important');
+  acts.forEach(function(a){var x=el('button',null,a.t);x.type='button';var st=function(k,v){x.style.setProperty(k,v,'important')};st('flex','1');st('padding','13px 8px');st('border-radius','24px');st('font','700 16px Inter,system-ui,sans-serif');st('border','2px solid '+(a.bd||'transparent'));st('background',a.bg);st('color',a.fg);st('-webkit-text-fill-color',a.fg);x.addEventListener('click',function(e){e.stopPropagation();a.fn()});row.appendChild(x)});P.b.appendChild(row)}
+ return true};
+window.__pfDayClose=closeAll;
 window.__pfStand=function(f,lab){open('.pf-tiles .pf-ops',function(P){fillStand(P,f,lab||'Gate')})};
 var g=null;
 document.addEventListener('touchstart',function(e){if(!wrap||e.touches.length!==1||!e.target.closest||!e.target.closest('.pfr')){g=null;return}var pg=stack[stack.length-1];if(!pg){g=null;return}var p=e.touches[0],sc=e.target.closest('.pfs-car,.pfc-car');g={pg:pg,sc:sc,x:p.clientX,y:p.clientY,lock:0,dx:0,vx:0,lx:p.clientX,lt:e.timeStamp}},{capture:true,passive:true});
@@ -4725,6 +4732,7 @@ function menu(){var m=document.querySelector('.rsx-rmn');if(!m||m.querySelector(
 function txt(n){return(n&&n.textContent||'').trim()}
 function amb(el,bg,fg){if(!el)return;el.style.setProperty('background',bg,'important');if(fg){el.style.setProperty('color',fg,'important');el.style.setProperty('-webkit-text-fill-color',fg,'important')}}
 function polish(){var el=EL();
+ var rb=document.querySelector('.rsx-rt b');if(rb&&own()){var tx0=rb.textContent,nt0=tx0.replace(/\s*\d{4}/,'').replace(/\s*\u270E/,'').trim();if(nt0&&nt0!==tx0)rb.textContent=nt0}
  [].forEach.call(document.querySelectorAll('.crew-calendar-day:not(.today) .crew-calendar-date'),function(d){if(d.style.background){d.style.removeProperty('background');d.style.removeProperty('color');d.style.removeProperty('-webkit-text-fill-color')}});
  [].forEach.call(document.querySelectorAll('.roster-cal ~ *, .ri-main ~ *, .ri-grid ~ *, .ri-aside *'),function(n){if(!n.children.length&&/^(Simulated roster for|\u03A0\u03C1\u03BF\u03C3\u03BF\u03BC\u03BF\u03B9\u03C9\u03BC\u03AD\u03BD\u03BF \u03C1\u03CC\u03C3\u03C4\u03B5\u03C1)/.test(txt(n)))n.setAttribute('data-pfhide','1')});
  amb(document.querySelector('.crew-calendar-day.today .crew-calendar-date'),'#fbba22','#111');
@@ -4773,26 +4781,23 @@ function doDel(){var s=ST(),day=selDay();if(!s||!(s.roster||RO(s))||!day)return;
 var curRoute='';
 function fmtT(m){m=((m%1440)+1440)%1440;return (m<600?'0':'')+Math.floor(m/60)+':'+(m%60<10?'0':'')+(m%60)}
 function closeDay(fast){var o=document.getElementById('pfx-day');if(!o)return;var w=o.firstChild;if(fast){o.remove();return}o.style.setProperty('background','rgba(0,0,0,0)','important');w.style.setProperty('transform','translateY(100%)','important');setTimeout(function(){o.remove()},260)}
-function openDay(day){closeDay(true);var s=ST(),rr0=RO(s),e=rr0&&rr0[day-1];if(!e||e.type==='OFF'||!e.duty||!e.duty.flights||!e.duty.flights.length)return false;
- var f=e.duty.flights,f1=f[0],f2=f[1],el=EL(),rt=(f1.route||'').split('-');curRoute=rt[0]+' → '+rt[1];
+function openDay(day){closeDay(true);if(document.querySelector('.pfr'))return true;var s=ST(),rr0=RO(s),e=rr0&&rr0[day-1];if(!e||e.type==='OFF'||!e.duty||!e.duty.flights||!e.duty.flights.length)return false;
+ var f=e.duty.flights,el=EL(),rt=(f[0].route||'').split('-');curRoute=rt[0]+' \u2192 '+rt[1];
  var ds='';try{ds=new Date(Date.UTC(__PF.y,__PF.m,day)).toLocaleDateString(el?'el-GR':'en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'}).replace(/,/g,'')}catch(x){}
- var sub=ds+' · '+f.length+(el?' σκέλη':(f.length===1?' sector':' sectors'));
- var L=el?{d:'Αναχώρηση',a:'Άφιξη',r:'Επιστροφή',o:'Άνοιγμα Flight Brief'}:{d:'Departs',a:'Arrives',r:'Return',o:'Open Flight Brief'};
- var o=document.createElement('div');o.id='pfx-day';imp(o,'position','fixed');imp(o,'left','0');imp(o,'right','0');imp(o,'top','0');imp(o,'bottom','0');imp(o,'z-index','2147483200');imp(o,'background','rgba(0,0,0,0)');imp(o,'transition','background .25s');
- var w=document.createElement('div');imp(w,'position','absolute');imp(w,'left','0');imp(w,'right','0');imp(w,'bottom','0');imp(w,'background','rgba(30,30,34,.94)');imp(w,'-webkit-backdrop-filter','blur(28px) saturate(1.6)');imp(w,'backdrop-filter','blur(28px) saturate(1.6)');imp(w,'border-radius','26px 26px 0 0');imp(w,'padding','8px 18px calc(env(safe-area-inset-bottom,0px) + 22px)');imp(w,'transform','translateY(100%)');imp(w,'transition','transform .32s cubic-bezier(.2,.8,.2,1)');imp(w,'color','#fff');
- var gb=document.createElement('div');imp(gb,'width','40px');imp(gb,'height','5px');imp(gb,'border-radius','3px');imp(gb,'background','#555');imp(gb,'margin','0 auto 14px');w.appendChild(gb);
- var h=document.createElement('div');h.textContent=curRoute;imp(h,'font','800 24px Inter,system-ui,sans-serif');imp(h,'color','#fff');imp(h,'-webkit-text-fill-color','#fff');w.appendChild(h);
- var sb=document.createElement('div');sb.textContent=sub;imp(sb,'font','400 14px Inter,system-ui,sans-serif');imp(sb,'color','#8e8e93');imp(sb,'-webkit-text-fill-color','#8e8e93');imp(sb,'margin','3px 0 14px');w.appendChild(sb);
- function row(k,v){var r=document.createElement('div');imp(r,'display','flex');imp(r,'justify-content','space-between');imp(r,'background','#2c2c2e');imp(r,'border-radius','12px');imp(r,'padding','13px 14px');imp(r,'margin-bottom','2px');imp(r,'font','400 16px Inter,system-ui,sans-serif');var a=document.createElement('span');a.textContent=k;imp(a,'color','#fff');imp(a,'-webkit-text-fill-color','#fff');var b=document.createElement('span');b.textContent=v;imp(b,'color','#8e8e93');imp(b,'-webkit-text-fill-color','#8e8e93');r.appendChild(a);r.appendChild(b);w.appendChild(r)}
- row(L.d,fmtT(f1.std));row(L.a,fmtT(f1.sta));if(f2)row(L.r,fmtT(f2.std)+' – '+fmtT(f2.sta));
- function bt(txt,bg,col,bd){var x=document.createElement('button');x.type='button';x.textContent=txt;imp(x,'display','block');imp(x,'width','100%');imp(x,'margin','12px 0 0');imp(x,'padding','14px');imp(x,'border','2px solid '+(bd||'transparent'));imp(x,'border-radius','26px');imp(x,'background',bg);imp(x,'color',col);imp(x,'-webkit-text-fill-color',col);imp(x,'font','700 17px Inter,system-ui,sans-serif');return x}
- var ob=bt(L.o,'#fbba22','#111');var db=bt(D().b,'#2c2c2e','#ff453a','#ff453a');w.appendChild(ob);w.appendChild(db);o.appendChild(w);document.body.appendChild(o);
- requestAnimationFrame(function(){requestAnimationFrame(function(){imp(o,'background','rgba(0,0,0,.45)');imp(w,'transform','translateY(0)')})});
- o.addEventListener('click',function(ev){if(ev.target===o)closeDay()});
- ob.onclick=function(){closeDay(true);var ld=document.querySelector('.ri-load');if(ld)ld.click()};db.onclick=function(){confirmDel()};
- var y0=null,dy=0;w.addEventListener('touchstart',function(ev){y0=ev.touches[0].clientY;dy=0;imp(w,'transition','none')},{passive:true});w.addEventListener('touchmove',function(ev){if(y0===null)return;dy=Math.max(0,ev.touches[0].clientY-y0);imp(w,'transform','translateY('+dy+'px)')},{passive:true});w.addEventListener('touchend',function(){if(y0===null)return;y0=null;imp(w,'transition','transform .32s cubic-bezier(.2,.8,.2,1)');if(dy>90)closeDay();else imp(w,'transform','translateY(0)')},{passive:true});
- return true}
-document.addEventListener('click',function(e){if(!own()||window.innerWidth>900)return;if(!e.isTrusted&&!window.__pfGo)return;var c=e.target.closest&&e.target.closest('.crew-calendar-day');if(!c)return;setTimeout(function(){var d=selDay();if(d&&hasFl()&&openDay(d))document.documentElement.classList.remove('pf-ins');else document.documentElement.classList.add('pf-ins')},90)},true);
+ var sub=f.length+(el?' \u03C3\u03BA\u03AD\u03BB\u03B7':(f.length===1?' sector':' sectors'));
+ var off=2;try{off=parseInt(new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Athens',hour:'numeric',hour12:false}).format(new Date(Date.UTC(__PF.y,__PF.m,day,12))),10)-12}catch(x){}
+ function zt(m){return fmtT(m-off*60)+'Z'}
+ function hm(m){return Math.floor(m/60)+'h '+(m%60<10?'0':'')+(m%60)+'m'}
+ function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+ var PL='<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>';
+ function ap(code,city,m,r){return '<div class="pf-ap'+(r?' r':'')+'"><div class="ic" style="font-size:28px!important">'+esc(code)+'</div><div class="ct">'+esc(city)+'</div><div class="tm">'+fmtT(m)+' LT</div><div class="z">'+zt(m)+'</div></div>'}
+ var htmls=f.map(function(fl,i){var r=(fl.route||'-').split('-'),dsc=(fl.routeDesc||'').split(/\s*[\u2013\u2014]\s*/),n=String(parseInt(String(fl.fltNum||'').replace(/\D/g,''),10)||i+1);if(n.length<2)n='0'+n;var sx=(i+1<10?'0':'')+(i+1);
+  return '<div class="crew-card pf-fc"><div class="pf-fc-h"><div class="t"><b>FLT'+esc(n)+'</b><span class="sd"> \u00B7 </span><span class="sx">'+(el?'\u03A3\u03BA\u03AD\u03BB\u03BF\u03C2 ':'Sector ')+sx+'</span></div><span class="fo-st pf-chip"><i></i>'+(el?'\u03A0\u03C1\u03BF\u03B3\u03C1\u03B1\u03BC\u03BC\u03B1\u03C4\u03B9\u03C3\u03BC\u03AD\u03BD\u03B7':'Scheduled')+'</span></div><div class="pf-fc-rt">'+ap(r[0],dsc[0],fl.std,0)+'<div class="pf-line"><span></span>'+PL+'<span></span></div>'+ap(r[1],dsc[1],fl.sta,1)+'</div>'+(fl.block?'<div class="pf-fc-i"><div class="pf-gt">Block '+hm(fl.block)+(fl.nm?' \u00B7 '+esc(fl.nm)+' NM':'')+'</div></div>':'')+'</div>'});
+ var L=el?{o:'\u0386\u03BD\u03BF\u03B9\u03B3\u03BC\u03B1 Flight Brief'}:{o:'Open Flight Brief'};
+ var acts=[{t:D().b,bg:'#2c2c2e',fg:'#ff453a',bd:'#ff453a',fn:function(){confirmDel()}}];
+ if(rr0===s.roster)acts.unshift({t:L.o,bg:'#fbba22',fg:'#111',fn:function(){window.__pfDayClose&&window.__pfDayClose();var ld=document.querySelector('.ri-load');if(ld)ld.click()}});
+ return !!(window.__pfDayPanel&&window.__pfDayPanel(htmls,ds,sub,acts))}
+document.addEventListener('click',function(e){if(!own()||window.innerWidth>900)return;if(!e.isTrusted&&!window.__pfGo)return;var c=e.target.closest&&e.target.closest('.crew-calendar-day');if(!c)return;setTimeout(function(){if(document.querySelector('.pfr'))return;var d=selDay();if(d&&hasFl()&&openDay(d))document.documentElement.classList.remove('pf-ins');else document.documentElement.classList.add('pf-ins')},90)},true);
 function todayKey(){try{return new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Athens'})}catch(e){return ''}}
 function upnext(){var main=document.querySelector('main.crew-main'),grid=main&&main.querySelector('.ri-grid');if(!grid)return;var el=EL(),s=ST(),items=[],tk=todayKey(),td=0;
  if(tk&&tk.slice(0,7)===__PF.key)td=parseInt(tk.slice(8,10),10)||0;
