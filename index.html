@@ -4274,7 +4274,7 @@ window.__pfFlights=function(){var f=loadF();if(f){openFlights(f);return}
  var sh=openFlights(null),mine=bd;document.body.classList.add('pfc-load');
  fetchAll(function(l,ff){document.body.classList.remove('pfc-load');if(bd===mine)renderFlights(sh,ff&&ff.length?ff:null,'Flights not available right now.')})};
 function boot(){if(booted)return;if(!document.querySelector('.hs-m.hm'))return;booted=true;if(load()&&loadF())return;
- var cv=el('div','pfc-cover'),pm='';try{pm=localStorage.getItem('pfmode')}catch(e){}var nocv=pm==='empty'||document.documentElement.classList.contains('pfrv-h');if(!nocv)document.body.appendChild(cv);busy=true;
+ var cv=el('div','pfc-cover'),pm='';try{pm=localStorage.getItem('pfmode')}catch(e){}var nocv=pm==='empty';if(!nocv)document.body.appendChild(cv);busy=true;
  var end=function(){busy=false;cv.classList.add('off');setTimeout(function(){cv.remove()},320)};
  var tm=setTimeout(end,9000);
  waitFor(function(){return window.__pfOpsGo&&document.querySelector('.pf-tcw')},3000,function(ok){if(!ok){clearTimeout(tm);end();return}fetchAll(function(){clearTimeout(tm);end()})})}
