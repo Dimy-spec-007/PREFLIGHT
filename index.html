@@ -4648,7 +4648,7 @@ function firstFlight(rt){var T=L(),o=document.createElement('div');o.id='pfx-ff'
  var sk=o.querySelector('.sk');sk.style.setProperty('background','#fbba22','important');sk.style.setProperty('color','#000','important');o.querySelector('.sk').textContent=(T===TX.el?'~2 δευτ. · άγγιξε για skip':'~2 seconds · tap to skip');
  o.querySelector('h1').textContent=T.ff;o.querySelector('p').textContent=rt;document.body.appendChild(o);var fin=false;
  function end(){if(fin)return;fin=true;rvGate=false;o.classList.add('out');setTimeout(function(){o.remove()},520)}
- o.addEventListener('click',end);setTimeout(end,1800)}
+ o.addEventListener('click',end);setTimeout(end,2800)}
 
 function startReveal(){root.classList.add('pfrv-h');var rdy=0,t0=Date.now();rvMut=Date.now();
  if(rvObs)rvObs.disconnect();rvObs=new MutationObserver(function(){rvMut=Date.now()});rvObs.observe(document.getElementById('root')||document.body,{childList:true,subtree:true});
