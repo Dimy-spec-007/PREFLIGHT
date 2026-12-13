@@ -412,7 +412,7 @@ html.pf-ob2.pf-ind.pf-ind.pf-ind.pf-ind [data-testid=acct-submit]{order:3;margin
 html.pf-ob2.pf-ind [data-testid=acct-submit]::before{content:attr(data-t);font:600 17px Inter,system-ui,sans-serif;color:#111}
 html.pf-ob2.pf-ind [data-testid=acct-submit] span{display:none!important}
 html.pf-ob2.pf-ind .crew-login-content:not(.pfn-ok) [data-testid=acct-submit]{opacity:.35;pointer-events:none}
-}</style><style id="pf-first">@media(max-width:900px){
+}@media(max-width:900px){html.pf-em.pf-em .pfob button,html.pf-em.pf-em .pfob-back{display:none!important}html.pf-em.pf-em.pf-em .crew-login-screen .crew-enter-out{background:#fbba22!important;color:#111!important;box-shadow:none!important;border:0!important}html.pf-em.pf-em .crew-login-screen.enter-mode .crew-login-brand{padding:0!important}html.pf-em.pf-em .pfob h2{margin:18px 0 0!important}}</style><style id="pf-first">@media(max-width:900px){
 html.pfx-boot,html.pfx-boot body{background:#000!important}html.pfx-boot body>*{visibility:hidden!important}/* staged reveal of Home after the first flight is added */
 @keyframes pfrvh{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
 @keyframes pfrvu{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
@@ -4536,7 +4536,7 @@ function lg(){var f=form();return f&&/[Ͱ-Ͽ]/.test(f.textContent)?'el':'en'}
 function indep(){var c=document.querySelector('[data-testid=acct-indep]');return c&&c.checked}
 function choose(k){ch=k;window.__pfSolo=(k==='in');try{sessionStorage.setItem('pfpend',k)}catch(e){}var c=document.querySelector('[data-testid=acct-indep]');if(c&&(!!c.checked)!==(k==='in'))c.click();setCls();if(k==='in')setTimeout(function(){var i=document.querySelector('[data-testid=acct-first]');i&&i.focus()},380)}
 function setCls(){root.classList.toggle('pf-ob1',!ch);root.classList.toggle('pf-ob2',!!ch);root.classList.toggle('pf-ind',ch==='in')}
-function build(){var f=form();if(!f){if(ch!==null||root.classList.contains('pf-ob1')||root.classList.contains('pf-ob2')){ch=null;window.__pfSolo=false;root.classList.remove('pf-ob1','pf-ob2','pf-ind')}return}
+function build(){var f=form();var sc0=f&&f.closest('.crew-login-screen'),em=!!(sc0&&sc0.classList.contains('enter-mode'));root.classList.toggle('pf-em',em);if(em&&ch!==null){ch=null;window.__pfSolo=false}if(!f){if(ch!==null||root.classList.contains('pf-ob1')||root.classList.contains('pf-ob2')){ch=null;window.__pfSolo=false;root.classList.remove('pf-ob1','pf-ob2','pf-ind')}return}
  var sig=lg(),L=T[sig],card=f.parentElement,b=card.querySelector(':scope>.pfob');
  if(!b){b=document.createElement('div');b.className='pfob';f.before(b)}
  var br=card.querySelector(':scope>.crew-login-brand');if(br&&!br.querySelector('.pfob-mark')){var m=document.createElement('div');m.className='pfob-mark';m.innerHTML=MARK;br.appendChild(m)}
