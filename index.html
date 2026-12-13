@@ -5348,4 +5348,7 @@ var q=0;function sch(){if(q)return;q=1;requestAnimationFrame(function(){q=0;tick
 new MutationObserver(function(ms){if(ms.every(function(m){return m.target.closest&&m.target.closest('#pfdo')}))return;sch()}).observe(document.body,{childList:true,subtree:true});
 setInterval(tick,3000);sch();
 })();
+(function(){var H=document.documentElement,was=false,busy=0;
+function drop(){var nv=document.querySelector('nav.hm-nav');if(!nv)return;H.classList.remove('pf-det','pf-mrg');void H.offsetWidth;H.classList.add('pf-det');var o=nv.querySelector('.pf-neck');if(o)o.remove();var nk=document.createElement('span');nk.className='pf-neck';nk.style.display='none';nv.appendChild(nk);setTimeout(function(){H.classList.remove('pf-det');var o2=document.querySelector('nav.hm-nav .pf-neck');if(o2)o2.remove()},1800)}
+setInterval(function(){var on=H.classList.contains('pfrv');if(on&&!was&&!busy){busy=1;setTimeout(function(){drop();busy=0},1950)}was=on},60)})();
 </script></body></html>
