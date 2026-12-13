@@ -5230,14 +5230,14 @@ function render(m){
  var days=n?n.date-now.getDate():0;
  var f=n&&n.duty.flights[0],r=f&&f.route.split('-'),desc=f&&(f.routeDesc||'').split(/\s[–-]\s/),ds=n?now.getFullYear()+'-'+(now.getMonth()<9?'0':'')+(now.getMonth()+1)+'-'+(n.date<10?'0':'')+n.date:'';
  var wd=n?new Date(now.getFullYear(),now.getMonth(),n.date).toLocaleDateString(lang()==='el'?'el-GR':'en-GB',{weekday:'long'}):'';
- var cr=crew();
+ var mo=n?new Date(now.getFullYear(),now.getMonth(),n.date).toLocaleDateString(lang()==='el'?'el-GR':'en-GB',{month:'short'}).replace('.',''):'',cr=crew();
  var sg=[m.im,lang(),n&&n.date,n&&n.duty.report,f&&f.route,cr&&cr.n,days].join('|');
  if(root&&sig===sg&&root.getAttribute('data-sg')===sg)return;
  var open=root&&root.classList.contains('open');
  var h='<div class="do-hero">'+MOON+'<div class="do-h">'+L.off+'</div><div class="do-s">'+(n?L.next(days):L.none)+'</div></div>';
  if(n){
   var blk=f.block||(f.sta-f.std),nm=f.nm||'';
-  h+='<div class="do-card" data-do="card"><div class="do-grab"></div><div class="do-top"><div class="do-eb">'+up(wd)+' · '+esc(f.fltNum)+'</div><div class="do-ac">'+esc(n.duty.acType||'')+'</div></div>'
+  h+='<div class="do-card" data-do="card"><div class="do-grab"></div><div class="do-top"><div class="do-eb">'+up(wd)+' · '+n.date+' '+up(mo)+'</div><div class="do-ac">'+esc(n.duty.acType||'')+'</div></div>'
    +'<div class="do-cmp"><div class="do-rt">'+esc(r[0])+ARR+esc(r[1])+'</div><div class="do-rp"><div class="do-l">'+up(L.rep)+'</div><div class="do-t a">'+hm(n.duty.report)+'</div></div></div>'
    +'<div class="do-x"><div class="do-xi">'
    +'<div class="do-big"><div><div class="do-ic">'+esc(r[0])+'</div><div class="do-ct">'+esc(desc&&desc[0]||'')+'</div></div><div class="do-line"><i></i>'+PLANE+'<i></i></div><div style="text-align:right"><div class="do-ic">'+esc(r[1])+'</div><div class="do-ct">'+esc(desc&&desc[1]||'')+'</div></div></div>'
