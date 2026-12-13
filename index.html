@@ -4395,13 +4395,13 @@ function day(){return String(new Date().getDate())}
 function att(){try{return JSON.parse(localStorage.getItem('ecrew-att-'+day())||'{}')||{}}catch(e){return {}}}
 function mz(t){var m=/(\d{1,2}):(\d{2})/.exec(t||'');return m?(+m[1])*60+(+m[2]):null}
 function done(){try{var c=JSON.parse(localStorage.getItem('pfcrew3'));if(!c||c.d!==new Date().toDateString()||!c.f||!c.f.length)return null;
- var now=new Date().getUTCHours()*60+new Date().getUTCMinutes(),n=0,last=null;
- c.f.forEach(function(h){var d=new DOMParser().parseFromString(h,'text/html'),z=d.querySelectorAll('.pf-fc-rt .z'),a=mz(z[0]&&z[0].textContent),b=mz(z[1]&&z[1].textContent);if(a==null||b==null)return;if(b<a)b+=1440;
+ var now=new Date().getUTCHours()*60+new Date().getUTCMinutes(),n=0,tot=0,last=null;
+ c.f.forEach(function(h){var d=new DOMParser().parseFromString(h,'text/html'),z=d.querySelectorAll('.pf-fc-rt .z'),a=mz(z[0]&&z[0].textContent),b=mz(z[1]&&z[1].textContent);if(a==null||b==null)return;tot++;if(b<a)b+=1440;
   if(b<=now){n++;var ic=d.querySelectorAll('.pf-fc-rt .ic');last={no:((d.querySelector('.pf-fc-h b')||{}).textContent||'').trim(),from:ic[0]?ic[0].textContent.trim():'',to:ic[1]?ic[1].textContent.trim():''}}});
- return n?{n:n,last:last}:null}catch(e){return null}}
+ return n?{n:n,tot:tot,last:last}:null}catch(e){return null}}
 function target(){var cs=document.querySelectorAll('.pf-car>.pf-clone');for(var i=0;i<cs.length;i++){var k=cs[i].querySelector('.hm-k');if(k&&/next flight|επόμενη/i.test(k.textContent))return cs[i]}return cs[0]||null}
 function dx(){try{return +localStorage.getItem('pfdeb-x-'+day())||0}catch(e){return 0}}
-function apply(){var c=target(),a=att(),d=done(),on=!!(c&&a.ci&&!a.so&&d&&d.last&&dx()<d.n);
+function apply(){var c=target(),a=att(),d=done(),on=!!(c&&a.ci&&!a.so&&d&&d.last&&d.n>=d.tot&&dx()<d.n);
  document.querySelectorAll('.pf-car>.pf-clone[data-deb]').forEach(function(e){if(e!==c||!on){e.removeAttribute('data-deb');var w=e.querySelector(':scope>.pf-dbw');if(w)w.remove()}});
  if(!on)return;var go=c.querySelector('.hm-go'),el=/[Ͱ-Ͽ]/.test(go?go.textContent:'');
  var T=el?['Η πτήση ολοκληρώθηκε','Επιβεβαίωση Debrief','Κλείσιμο']:['Flight complete','Confirm Debrief','Dismiss'],key=d.last.no+'|'+d.last.from+'|'+d.last.to+'|'+T[0];
