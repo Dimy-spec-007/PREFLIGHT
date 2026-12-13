@@ -5068,7 +5068,7 @@ function detHTML(r){
  return h;
 }
 function resHTML(){
- var r=readRes();if(state.det&&r&&r.ok)return detHTML(r)+'<div class="pfp-cap">Estimate, not Airbus data · simulation only</div>';state.det=false;var h='<div class="pfp-bk"><div class="pfp-rb" data-a="back" aria-label="Back">‹</div></div><div class="pfp-h"><h1>Takeoff speeds</h1></div>';
+ var r=readRes();if(state.det&&r&&r.ok)return detHTML(r)+'<div class="pfp-cap">Estimate, not Airbus data · simulation only</div>';state.det=false;var h='<div class="pfp-bk"><div class="pfp-rb" data-a="back" aria-label="Back">‹</div></div>';
  if(!r)return h+'<span class="pfp-sub">No result.</span>';
  var apt=V('tp-apt'),rw=V('tp-rwy');
  if(r.ok){
