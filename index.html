@@ -5416,8 +5416,9 @@ function hhmm(s){return s.slice(0,2)+':'+s.slice(2)}
 function mins(s){return +s.slice(0,2)*60+ +s.slice(2)}
 function getOfp(){try{var st=JSON.parse(localStorage.getItem('aegean-ecrew-state-v1')||'{}'),o=st.ofps||{},c=q('.fbw .fb-chip.on b'),f=c?c.textContent.trim():'',best=null;Object.keys(o).forEach(function(k){if(f&&k.slice(-(f.length+1))!=='-'+f)return;if(!best||(o[k].importedAt||'')>(best.importedAt||''))best=o[k]});return best&&best.text?best:null}catch(e){return null}}
 function parse(t){
- var h=t.match(/^([A-Z]{3})0*(\d+)\s+\d{2}[A-Z]{3}\d{4}\s+([A-Z]{4})-([A-Z]{4})\s+([A-Z0-9]{3,4})\s+([A-Z0-9]+)/m);if(!h)return null;
- var P={cs:h[1]+h[2],from:h[3],to:h[4],type:h[5],reg:h[6]};
+ var h=t.match(/^(\S+)\s+\d{2}[A-Z]{3}\d{4}\s+([A-Z]{4})-([A-Z]{4})(?:\s+([A-Z0-9]{3,5})\b)?(?:\s+([A-Z0-9]+))?/m);if(!h){var fr=t.match(/^([A-Z]{4})\/\d{2}[LRC]?\s+[A-Z0-9 ]+?\s([A-Z]{4})\/\d{2}[LRC]?[ \t]*$/m);if(!fr)return null;h=['','',fr[1],fr[2],'','']}
+ var cm=h[1].match(/^([A-Z]{3})0*(\d.*)$/),P={cs:cm?cm[1]+cm[2]:h[1],from:h[2],to:h[3],type:h[4]||'',reg:h[5]||''};
+ if(P.type==='RELEASE'){P.type='';P.reg=''}if(P.reg==='RELEASE'||P.reg==='OFP')P.reg='';
  var ty=P.type.match(/^A(\d\d)N$/);if(ty)P.type='A3'+ty[1]+'N';
  if(/^[A-Z]{2}[A-Z0-9]{3}$/.test(P.reg))P.reg=P.reg.slice(0,2)+'-'+P.reg.slice(2);
  var tm=t.match(/(\d{4})\/(\d{4})\s+(\d{4})\/(\d{4})/);if(tm){P.out=tm[1];P.off=tm[2];P.on=tm[3];P.inn=tm[4];P.blk=mins(tm[4])-mins(tm[1]);if(P.blk<0)P.blk+=1440}
@@ -5448,7 +5449,7 @@ function chart(pts,route){
  return s+'</svg>'}
 function build(P,pts){
  var cf=CITY[P.from]||'',ct=CITY[P.to]||'',h='';
- h+='<div class="ofv-hero"><div class="ofv-ap"><b>'+esc(P.from)+'</b><svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M3 17 Q50 -3 97 17" fill="none" stroke="#fbba22" stroke-width="2" stroke-dasharray="2 4" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><b>'+esc(P.to)+'</b></div><div class="ofv-sub"><span>'+esc(cf)+'</span><span>'+esc([P.cs,P.type,P.reg].join(' · '))+'</span><span>'+esc(ct)+'</span></div></div>';
+ h+='<div class="ofv-hero"><div class="ofv-ap"><b>'+esc(P.from)+'</b><svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M3 17 Q50 -3 97 17" fill="none" stroke="#fbba22" stroke-width="2" stroke-dasharray="2 4" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><b>'+esc(P.to)+'</b></div><div class="ofv-sub"><span>'+esc(cf)+'</span><span>'+esc([P.cs,P.type,P.reg].filter(Boolean).join(' · '))+'</span><span>'+esc(ct)+'</span></div></div>';
  if(P.out){h+='<div class="ofv-card ofv-tm"><div class="ofv-l"><span>Out</span><span>Off</span><span>On</span><span>In</span></div><div class="ofv-tk"><u></u><s></s><i style="left:12.5%"></i><i class="a" style="left:37.5%"></i><i class="a" style="left:62.5%"></i><i style="left:87.5%"></i></div><div class="ofv-v"><span>'+hhmm(P.out)+'</span><span>'+hhmm(P.off)+'</span><span>'+hhmm(P.on)+'</span><span>'+hhmm(P.inn)+'</span></div><div class="ofv-c">Block '+dur(P.blk)+' · UTC</div></div>'}
  if(P.fuel){var F=P.fuel,seg=[['Trip',F.trip,'#fbba22'],['Cont.',F.cont,'#ffd666'],['Alternate',F.alt,'#5e5ce6'],['Reserve',F.res,'#8e8e93'],['Taxi',F.taxi,'#48484a']];if(F.extra&&F.extra.kg>0)seg.splice(4,0,['Extra',F.extra,'#34c759']);seg=seg.filter(function(s){return s[1]&&s[1].kg>0});
   var bt=(F.toff&&F.taxi)?F.toff.t+F.taxi.t:0;
