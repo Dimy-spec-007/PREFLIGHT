@@ -5370,24 +5370,28 @@ var gh;function end(){clearTimeout(to);clearTimeout(gh);H.classList.remove('pf-g
 function start(rev){var n=document.querySelector('nav.hm-nav');if(!n)return;
  var zz=parseInt(getComputedStyle(n).zIndex,10),zi=isNaN(zz)?1:zz-1,r=n.getBoundingClientRect(),h=Math.round(r.height),vw=document.documentElement.clientWidth,L=21.5,W0=vw-2*L,Wf=W0-(h+9),R=h/2;
  end();H.classList.add('pf-goo','pf-gh');gh=setTimeout(function(){H.classList.remove('pf-gh')},rev?1900:1450);
- var d=document.createElement('div');d.id='pf-goo';
- d.setAttribute('style','position:fixed;left:0;top:'+r.top+'px;width:'+vw+'px;height:'+h+'px;pointer-events:none;z-index:'+zi+';animation:pfgo 1.9s linear both'+(rev?';animation-direction:reverse':''));
- d.innerHTML='<svg width="'+vw+'" height="'+h+'" viewBox="0 0 '+vw+' '+h+'" style="display:block"><path fill="#1d1d20"/></svg>';
- document.body.appendChild(d);ov=d;
- var P=d.querySelector('path'),T=1900,t0=performance.now(),cy=R;
- function ez(x){x=x<0?0:x>1?1:x;return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
- function seg(p,a,b){return ez((p-a)/(b-a))}
- function draw(p){
-  var w=W0+(Wf-W0)*seg(p,0,.47),xr=L+w,
-      m=seg(p,.29,.76),cd=L+Wf-R+9*0+ (R*0)+ (Wf>0?0:0);
-  var cx=L+Wf-21+R+30*m+22*(seg(p,.5,.78)*(1-seg(p,.78,1))),cb=xr-R,gap=cx-cb,gv=cx-R-xr,
-      nw=Math.max(0,1-Math.max(0,gv)/20)*h*.52;
-  var s='M'+(L+R)+' 0H'+cb+'A'+R+' '+R+' 0 0 1 '+cb+' '+h+'H'+(L+R)+'A'+R+' '+R+' 0 0 1 '+(L+R)+' 0Z';
-  s+='M'+(cx-R)+' '+cy+'A'+R+' '+R+' 0 1 1 '+(cx+R)+' '+cy+'A'+R+' '+R+' 0 1 1 '+(cx-R)+' '+cy+'Z';
-  if(nw>.5&&gap>0){var x1=cb,x2=cx,mx=(x1+x2)/2,t=cy-nw/2,bt=cy+nw/2,pn=nw*.3;
-   s+='M'+x1+' '+t+'Q'+mx+' '+(cy-pn/2)+' '+x2+' '+t+'L'+x2+' '+bt+'Q'+mx+' '+(cy+pn/2)+' '+x1+' '+bt+'Z'}
-  P.setAttribute('d',s)}
- (function f(){if(ov!==d)return;var p=(performance.now()-t0)/T;if(p>1)p=1;draw(rev?1-p:p);if(p<1)requestAnimationFrame(f)})();
+ var K=2,PAD=24,CH=h+2*PAD,d=document.createElement('div');d.id='pf-goo';
+ d.setAttribute('style','position:fixed;left:0;top:'+(r.top-PAD)+'px;width:'+vw+'px;height:'+CH+'px;pointer-events:none;z-index:'+zi+';animation:pfgo 1.9s linear both'+(rev?';animation-direction:reverse':''));
+ var cv=document.createElement('canvas');cv.width=vw*K;cv.height=CH*K;cv.style.cssText='width:'+vw+'px;height:'+CH+'px;display:block';
+ d.appendChild(cv);document.body.appendChild(d);ov=d;
+ var cx2=cv.getContext('2d'),tc=document.createElement('canvas');tc.width=cv.width;tc.height=cv.height;var tx=tc.getContext('2d');
+ var SIG=6,OFF=4000;
+ function bez(x1,y1,x2,y2){return function(x){if(x<=0)return 0;if(x>=1)return 1;var lo=0,hi=1,t=x,i;for(i=0;i<30;i++){t=(lo+hi)/2;var X=3*(1-t)*(1-t)*t*x1+3*(1-t)*t*t*x2+t*t*t;if(X<x)lo=t;else hi=t}return 3*(1-t)*(1-t)*t*y1+3*(1-t)*t*t*y2+t*t*t}}
+ var ez=bez(.45,.05,.2,1);
+ function draw(t){
+  var eb=ez(t/1100),m=ez((t-700)/1100),w=W0+(Wf-W0)*eb,
+      dl=L+Wf-21+30*m+22*Math.sin(Math.PI*m),cy=(PAD+R)*K;
+  tx.setTransform(1,0,0,1,0,0);tx.clearRect(0,0,tc.width,tc.height);
+  tx.shadowColor='#000';tx.shadowBlur=2*SIG*K;tx.shadowOffsetX=OFF;tx.shadowOffsetY=0;tx.fillStyle='#000';
+  tx.beginPath();
+  var x0=L*K-OFF,x1=(L+w)*K-OFF,rr=R*K,top=PAD*K,bot=(PAD+h)*K;
+  tx.moveTo(x0+rr,top);tx.lineTo(x1-rr,top);tx.arc(x1-rr,cy,rr,-Math.PI/2,Math.PI/2);tx.lineTo(x0+rr,bot);tx.arc(x0+rr,cy,rr,Math.PI/2,Math.PI*1.5);tx.closePath();tx.fill();
+  tx.beginPath();tx.arc((dl+R)*K-OFF,cy,rr,0,Math.PI*2);tx.fill();
+  var im=tx.getImageData(0,0,tc.width,tc.height),D=im.data,i,a;
+  for(i=0;i<D.length;i+=4){a=D[i+3]/255*24-10;a=a<0?0:a>1?1:a;D[i]=29;D[i+1]=29;D[i+2]=32;D[i+3]=a*255}
+  cx2.putImageData(im,0,0)}
+ var t0=performance.now();
+ (function f(){if(ov!==d)return;var t=performance.now()-t0;if(t>1800)t=1800;draw(rev?1800-t:t);if(performance.now()-t0<1800)requestAnimationFrame(f)})();
  to=setTimeout(end,2000)}
 new MutationObserver(function(){var d=H.classList.contains('pf-det'),m=H.classList.contains('pf-mrg');if((d||m)&&!H.classList.contains('pf-goo'))start(m);else if(!d&&!m&&H.classList.contains('pf-goo'))end()}).observe(H,{attributes:true,attributeFilter:['class']})})();
 </script></body></html>
