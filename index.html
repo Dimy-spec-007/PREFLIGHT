@@ -5422,7 +5422,8 @@ function parse(t){
  var ty=P.type.match(/^A(\d\d)N$/);if(ty)P.type='A3'+ty[1]+'N';
  if(/^[A-Z]{2}[A-Z0-9]{3}$/.test(P.reg))P.reg=P.reg.slice(0,2)+'-'+P.reg.slice(2);
  var tm=t.match(/(\d{4})\/(\d{4})\s+(\d{4})\/(\d{4})/);if(tm){P.out=tm[1];P.off=tm[2];P.on=tm[3];P.inn=tm[4];P.blk=mins(tm[4])-mins(tm[1]);if(P.blk<0)P.blk+=1440}
- var r=t.match(/^[A-Z]{4}\/\d{2}[LRC]?\s+[A-Z0-9 ]+?\s[A-Z]{4}\/\d{2}[LRC]?[ \t]*$/m);if(r)P.route=r[0].trim();
+ var rm=t.match(/^ROUTING:[ \t]*\n(?:ROUTE ID:[^\n]*\n)?((?:(?!-{5})[^\n]+\n?)+)/m);if(rm){var rr=rm[1].replace(/\s*\n\s*/g,' ').trim();if(/^[A-Z]{4}\/\d{2}[LRC]?\s.*\s[A-Z]{4}\/\d{2}[LRC]?$/.test(rr))P.route=rr}
+ var r=P.route?null:t.match(/^[A-Z]{4}\/\d{2}[LRC]?\s+[A-Z0-9 ]+?\s[A-Z]{4}\/\d{2}[LRC]?[ \t]*$/m);if(r)P.route=r[0].trim();
  function f2(re){var m=t.match(re);return m?{kg:+m[1],t:m[2]?mins(m[2]):0}:null}
  var F={trip:f2(/^TRIP\s+\w+\s+(\d+)\s+(\d{4})/m),cont:f2(/^CONT\s+(?:\d+ MIN\s+|\d+(?:\.\d+)?%\s+)?(\d+)\s+(\d{4})/m),alt:f2(/^ALTN\s+\w+\s+(\d+)\s+(\d{4})/m),res:f2(/^FINRES\s+(\d+)\s+(\d{4})/m),extra:f2(/^EXTRA\s+(\d+)\s+(\d{4})/m),taxi:f2(/^TAXI\s+\w+\s+(\d+)\s+(\d{4})/m),toff:f2(/^T\/OFF FUEL\s+(\d+)\s+(\d{4})/m)};
  var bf=t.match(/^BLOCK FUEL\s+\w+\s+(\d+)/m);if(bf)F.block=+bf[1];
