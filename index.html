@@ -5822,7 +5822,7 @@ function glance(e,m){
 function ringsHTML(m){return m.ent.map(function(e){return glance(e,m)}).join('')}
 function headHTML(m,ent){
  var h='<div class="wxv-t">Weather</div><div class="wxv-s">'+esc(m.ent[0].ap.icao+(m.ent.length>1?' → '+m.ent.filter(function(e){return e.r==='ARR'})[0].ap.icao:''))+(m.off?' · OFF '+m.off.slice(0,2)+':'+m.off.slice(2)+'Z':'')+(m.on?' · ON '+m.on.slice(0,2)+':'+m.on.slice(2)+'Z':'')+'</div><div id="wxv-rings" class="wxv-rgs">'+ringsHTML(m)+'</div>';
- var si=ST.mode==='taf'?scInfo(ent,m):null;
+ var si=null;
  if(si)h+='<div class="wxv-scw">'+scrubSvg(si)+'<div class="wxv-scc"><span id="wxv-dl">'+esc(dlTxt(ent,si))+'</span><button type="button" id="wxv-rs" class="'+(ST.dt?'on':'')+'">Reset</button></div><div class="wxv-nt">Drag to change the time. Colour is the flight category from the TAF, blue bars are BECMG, amber bars TEMPO or PROB.</div></div>';
  return h}
 function dynHTML(m,ent){
