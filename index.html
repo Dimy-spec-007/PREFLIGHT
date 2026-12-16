@@ -5831,7 +5831,7 @@ function dynHTML(m,ent){
  var at=st.src==='TAF'?' at '+clk(st.T):'',sent=cat==='VFR'?'VFR'+at+'.':cat+at+(cs.length?' · '+cs.join(', '):'')+'.';
  var rl=rwyList(ent,m,g,ST.dt),dialR=rl.allClosed?null:((rl.plannedClosed?rl.best[0]:rl.planned)||rl.best[0]||rl.planned||null);
  h+='<div class="wxv-card"><div class="wxv-hd"><div><em>'+({DEP:'DEPARTURE',ARR:'ARRIVAL',ALT:'ALTERNATE'}[ent.r])+' · '+esc(tcase(ent.ap.name.replace(/^[A-Z]{3}\s+/,'')))+'</em><b>'+esc(ent.ap.icao)+'</b></div><span class="wxv-cat" style="color:'+cc+';border-color:'+cc+'">'+cat+'</span></div>';
- h+='<div class="wxv-sn">'+esc(sent)+'</div>';if(rl.notes&&rl.notes.length){var seen={};h+='<div class="wxv-cl">'+(rl.allClosed?'All listed runways are closed by NOTAM. ':rl.plannedClosed?'OFP runway '+esc(rl.planned)+' is closed by NOTAM. ':'')+rl.notes.filter(function(n){if(seen[n.id])return false;seen[n.id]=1;return true}).map(function(n){return'<span>NOTAM '+esc(n.id)+': '+esc(n.text.slice(0,140))+(n.text.length>140?'…':'')+'</span>'}).join('')+'</div>'}
+ h+='<div class="wxv-sn">'+esc(sent)+'</div>';
  var wn=g.wind;
  h+='<div class="wxv-w">'+rose(rl.axes,dialR,g)+'<div><em>Wind</em><b>'+(wn?(wn.dir===null?'VRB':pad(wn.dir)+'°'):'—')+'<small> '+(wn?wn.spd+(wn.gst?' G'+wn.gst:'')+' kt':'')+'</small></b>'+(dialR&&wn&&wn.dir!==null?'<span>RWY '+esc(dialR)+' · '+(function(c){return c?(c.hw>=0?'HW '+c.hw:'TW '+Math.abs(c.hw))+' · XW '+Math.abs(c.xw):''})(WX.comp(dialR,wn))+'</span>':'')+'</div></div>';
  h+='<div class="wxv-st"><div><em>Visibility</em><b>'+esc(visTxt(g.vis))+'</b></div><div><em>Clouds</em><b>'+esc(cloudTxt(g))+'</b></div><div><em>Temp</em><b>'+(met.temp!==null&&met.temp!==undefined?met.temp+'°':'—')+'</b></div><div><em>QNH</em><b>'+(met.qnh||'—')+'</b></div></div>';
