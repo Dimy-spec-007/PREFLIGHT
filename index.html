@@ -5558,7 +5558,7 @@ new MutationObserver(function(){brf()}).observe(document.body,{childList:true,su
  function mob(){return window.matchMedia&&window.matchMedia('(max-width:900px)').matches}
  function upd(el){if(!el||!el.classList)return;var ov=el.scrollHeight-el.clientHeight;
   if(ov<24){if(el.classList.contains('pf-fade')){el.classList.remove('pf-fade');el.style.removeProperty('--pf-ft');el.style.removeProperty('--pf-fb')}return}
-  var ft=el.scrollTop>4?(el.classList.contains('fbw-main')?'60px':'30px'):'0px',fb='0px';
+  var ft=el.scrollTop>4?(el.classList.contains('fbw-main')?'22px':'30px'):'0px',fb='0px';
   if(!el.classList.contains('pf-fade'))el.classList.add('pf-fade');
   if(el.style.getPropertyValue('--pf-ft')!==ft)el.style.setProperty('--pf-ft',ft);
   if(el.style.getPropertyValue('--pf-fb')!==fb)el.style.setProperty('--pf-fb',fb)}
