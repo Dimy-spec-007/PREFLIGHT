@@ -5517,7 +5517,7 @@ function eob(t){t=cl(t);var c1=1.1,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.p
 function eio(t){t=cl(t);return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
 function brfcss(){if(q('#pf-brf-kf'))return;var st=document.createElement('style');st.id='pf-brf-kf';st.textContent='@keyframes pfbnfade{from{opacity:0}to{opacity:1}}@keyframes pfgoshow{from{opacity:0}to{opacity:1}}@keyframes pfghost{from{opacity:1}to{opacity:0}}@media (prefers-reduced-motion:reduce){html.pf-brf .pf-bn,html.pf-brf .pf-bn-go{animation:none!important}html.pf-brf .hm-nav,html.pf-brx .hm-nav{transition:opacity .01s!important}}';document.head.appendChild(st)}
 function morph(rev,g,tr){tr=tr||0;
- if(window.__pfHero)return;
+ if(window.__pfHero&&!rev)return;
  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  var n=q('nav.hm-nav'),bt=n&&q('[data-testid=hm-tab-brief]',n);if(!bt){if(tr<12&&!rev)setTimeout(function(){if(document.documentElement.classList.contains('pf-brf'))morph(rev,g,tr+1)},40);return}bgx();
  var r=n.getBoundingClientRect(),B=bt.getBoundingClientRect(),vw=document.documentElement.clientWidth,PAD=24,H=Math.round(r.height),CH=H+2*PAD,K=2,zz=parseInt(getComputedStyle(n).zIndex,10),zi=isNaN(zz)?1:zz-1;
@@ -5569,6 +5569,7 @@ new MutationObserver(function(){brf()}).observe(document.body,{childList:true,su
  window.addEventListener('resize',function(){if(!TM)TM=setTimeout(all,160)});
  all();
 })();
+
 
 
 
@@ -5705,7 +5706,19 @@ new MutationObserver(function(){brf()}).observe(document.body,{childList:true,su
     if(go&&r.width>40&&!q('.fbw-main')){var d=Math.abs(r.top-lt)+Math.abs(r.width-ls);lt=r.top;ls=r.width;st2=d<.5?st2+1:0;if(st2>=2&&n-t0>=300){ready();return}}
     if(n-t0>1400){if(q('.hm-hero .hm-go'))ready();else abort();return}requestAnimationFrame(tick)})()},230);
   T(function(){if(BUSY)cleanup(true)},3200)}
- document.addEventListener('click',function(ev){if(PASS)return;var bk=ev.target&&ev.target.closest&&ev.target.closest('[data-testid=fb-back]');if(bk&&!BUSY&&mob()&&!red()&&q('.fbw-main')&&q('.pf-bn')&&ev.isTrusted){ev.stopPropagation();ev.preventDefault();try{exitStart(bk)}catch(e){cleanup(true);PASS=1;try{bk.click()}catch(_){}PASS=0}return}var t=ev.target&&ev.target.closest&&ev.target.closest('.hm-hero .hm-go');
+
+ /* EXIT (plain): no curtain, no ghosts. Today simply comes in; its flight card stays hidden until the app has built the final one, then fades in. */
+ function exitSimple(){
+  BUSY=1;window.__pfHero=0;css();var h=document.documentElement;t0=performance.now();h.classList.add('pf-hy');
+  var sh=q('.crew-shell');var myt=t0;
+  requestAnimationFrame(function(){requestAnimationFrame(function(){if(sh&&BUSY)sh.animate({opacity:[0,1]},{duration:240,easing:'ease-out'})})});
+  var lt=-1e9,ls=0,st2=0;
+  function done(){h.classList.remove('pf-hy');[].forEach.call(document.querySelectorAll('.hm-hero'),function(x){x.animate({opacity:[0,1]},{duration:300,easing:'ease-out'})});T(function(){cleanup(false)},340)}
+  (function tick(){if(!BUSY||t0!==myt)return;var n=performance.now(),hc=q('.hm-hero.pf-clone'),go=hc&&q('.hm-go',hc),r=go&&go.getBoundingClientRect();
+   if(go&&r.width>40&&!q('.fbw-main')){var d=Math.abs(r.top-lt)+Math.abs(r.width-ls);lt=r.top;ls=r.width;st2=d<.5?st2+1:0;if(st2>=2&&n-t0>=120){done();return}}
+   if(n-t0>1400){done();return}requestAnimationFrame(tick)})();
+  T(function(){if(BUSY)cleanup(false)},2600)}
+ document.addEventListener('click',function(ev){var bk=ev.target&&ev.target.closest&&ev.target.closest('[data-testid=fb-back]');if(bk&&!BUSY&&mob()&&!red()&&q('.fbw-main')&&q('.pf-bn')&&ev.isTrusted){try{exitSimple()}catch(e){cleanup(false)}return}var t=ev.target&&ev.target.closest&&ev.target.closest('.hm-hero .hm-go');
   if(!t||BUSY||!mob()||red())return;var rc0=t.getBoundingClientRect();if(rc0.width<40||rc0.height<20||rc0.left>=window.innerWidth||rc0.right<=0)return;try{start(t)}catch(e){cleanup(true)}},true);
  window.addEventListener('pagehide',function(){if(BUSY)cleanup(true)});
 })();
