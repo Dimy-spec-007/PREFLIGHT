@@ -6399,7 +6399,7 @@ function mount(fbw,main,o){var D=window.__pfdoc;if(!D||!window.pdfjsLib||!window
   c.on=function(j){var im=h.querySelectorAll('img')[j];if(im&&!im.getAttribute('src'))im.src=c.urls[j]};
   h.querySelector('.wxc-ob').addEventListener('click',function(){D.open(this,function(){},{pages:c.pages,start:cu})});
   mn.insertBefore(h,vv);f.classList.add('pf-wxc-on');vv.classList.add('wxc-has');
-  if(mn.__wxs!==1){mn.__wxs=1;mn.addEventListener('scroll',function(){mn.style.setProperty('--wxp',String(Math.max(0,Math.min(1,mn.scrollTop/60))))},{passive:true})}
+  if(mn.__wxs!==1){mn.__wxs=1;mn.addEventListener('scroll',function(){var t=q('#pf-wxc .wxc-t');if(!t)return;mn.style.setProperty('--wxp',Math.max(0,Math.min(1,(84-t.getBoundingClientRect().bottom)/44)).toFixed(3))},{passive:true})}
   mn.scrollTop=0})}
 function run(){TM=0;var fbw=q('.fbw'),mob=fbw&&q('[data-testid=wx-mobile]',fbw),main=mob&&mob.parentNode;
  function off(){if(fbw)fbw.classList.remove('pf-wxv-on','pf-wxc-on');var old=q('#pf-wxv');if(old)old.remove();var hc=q('#pf-wxc');if(hc)hc.remove();SIG='';MT=''}
